@@ -1,8 +1,120 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
+  "version": 2,
   "name": "HeyBase",
-  "colors": { "primary": "#141414" },
-  "api": { "playground": { "proxy": false } },
-  "navigation": { "pages": ["index"] }
+  "colors": {
+    "primary": "#FE3265",
+    "light": "#FE3265",
+    "dark": "#D3134A"
+  },
+  "logo": {
+    "light": "/logo/heybase.png",
+    "dark": "/logo/heybase.png"
+  },
+  "favicon": "/logo/favicon.png",
+  "appearance": {
+    "default": "light",
+    "strict": true
+  },
+  "icons": {
+    "library": "lucide"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#FFFFFF"
+    }
+  },
+  "navigation": {
+    "languages": [
+      {
+        "language": "he",
+        "default": true,
+        "tabs": [
+          {
+            "tab": "מרכז המידע",
+            "icon": "life-buoy",
+            "pages": [
+              "he/index",
+              {
+                "group": "מתחילים",
+                "icon": "rocket",
+                "pages": [
+                  "he/start/open-account"
+                ]
+              },
+              {
+                "group": "הערוצים",
+                "icon": "message-circle",
+                "pages": [
+                  {
+                    "group": "וואטסאפ",
+                    "pages": [
+                      "he/channels/whatsapp/connect"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "אוטומציות",
+                "icon": "workflow",
+                "pages": [
+                  {
+                    "group": "מתחילים",
+                    "pages": [
+                      "he/automations/build"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "tabs": [
+          {
+            "tab": "Help Center",
+            "icon": "life-buoy",
+            "pages": [
+              "en/index",
+              {
+                "group": "Get started",
+                "icon": "rocket",
+                "pages": [
+                  "en/start/open-account"
+                ]
+              },
+              {
+                "group": "Channels",
+                "icon": "message-circle",
+                "pages": [
+                  {
+                    "group": "WhatsApp",
+                    "pages": [
+                      "en/channels/whatsapp/connect"
+                    ]
+                  }
+                ]
+              },
+              {
+                "group": "Workflows",
+                "icon": "workflow",
+                "pages": [
+                  {
+                    "group": "Start",
+                    "pages": [
+                      "en/automations/build"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
 }

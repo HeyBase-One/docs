@@ -1,0 +1,118 @@
+---
+title: "Build your first workflow"
+description: "A greeting with two buttons for whoever writes for the first time, from the menu to the first run."
+---
+
+A workflow does by itself what somebody on the team would do. A trigger starts it, and blocks follow, one after the other. Here you build one example, of a clinic: whoever writes for the first time gets a greeting with two buttons, "Book a time" and "Prices".
+
+## Before you start
+
+- A connected WhatsApp channel, with **Active** beside its name. [Connect a number](/en/channels/whatsapp/connect)
+- Your role is **Admin** or **Manager**.
+- A computer. The editor does not open on a phone.
+
+## Open a new workflow
+
+<Steps>
+<Step title="Go to the workflows">
+In the main menu press **Workflows**, then **New workflow**.
+</Step>
+<Step title="Choose a trigger">
+In the window **Choose a trigger** press **New incoming conversation**. It starts when a contact writes for the first time.
+</Step>
+<Step title="Give it a name">
+The editor opens. Click the name at the top, write "First greeting" and press Enter. Contacts do not see it.
+</Step>
+</Steps>
+
+<Frame caption="The window where you choose what starts the workflow">
+<img src="/images/en/choose-trigger.png" alt="The Choose a trigger window, with a card for each trigger" />
+</Frame>
+
+Everything is saved by itself. Until it is published it is a draft, and does nothing.
+
+## Build the greeting
+
+<Steps>
+<Step title="Choose a channel">
+Click the trigger's box, and in **Channel** choose the WhatsApp number.
+</Step>
+<Step title="Add a block">
+With the trigger chosen, press **Send buttons** in **Actions**. A line joins the new box to the trigger.
+</Step>
+<Step title="Write the message">
+In **Body** write "Hi! How can we help?". Under **Buttons** write "Book a time" on the first, press **Add button**, choose **Quick reply**, and write "Prices" on the second.
+</Step>
+</Steps>
+
+<Warning>
+A block that is added when no box is chosen stands alone, with no line, and will not run.
+</Warning>
+
+## Hang an answer on each button
+
+Inside each button on the box there is a small circle. The line to what happens after the press starts there.
+
+<Steps>
+<Step title="Drag from the button">
+Press the circle of "Prices", drag to an empty place and let go. A list of all the blocks opens.
+</Step>
+<Step title="Choose what happens">
+Press **Send message**, and write the answer in **Body**.
+</Step>
+<Step title="Do it again">
+The same from the circle of "Book a time", with the question "Which day suits you?".
+</Step>
+</Steps>
+
+<Frame caption="Each button is joined to a block of its own">
+<img src="/images/en/exits.png" alt="A block of buttons, and two blocks joined to it, one for each button" width="420" />
+</Frame>
+
+<Note>
+The exit **Next action** of the buttons does not wait for a press. Whatever is joined to it happens at once, so leave it here with no line.
+</Note>
+
+## Try it before everybody
+
+What is published works at once for everybody who writes. To try it alone first, add a condition that only one phone meets.
+
+<Steps>
+<Step title="Add a condition to the trigger">
+Under **When to trigger** press **Add condition**, choose **Phone number**, and write a full number with the country code, for example <code>+972500000123</code>.
+</Step>
+<Step title="Publish">
+Press **Publish**. It says **Active** beside the name.
+</Step>
+<Step title="Write to the business's number">
+From the phone in the condition, one that has not written to this number yet. The greeting arrives, and you press one of the buttons.
+</Step>
+<Step title="Open it to everybody">
+Remove the condition and press **Publish** again. Without the second time it stays for one phone.
+</Step>
+</Steps>
+
+## See what happened
+
+Press **Workflows**, and there **History**. Each time the workflow started has a row, and pressing it shows which way it went and what each block did.
+
+<Frame caption="One run, and the way it went">
+<img src="/images/en/run.png" alt="The page of one run, with the list of steps and the blocks it passed" />
+</Frame>
+
+## If something does not work
+
+<AccordionGroup>
+<Accordion title="Publishing stopped">
+It says **There are errors to fix before publishing.** The boxes to mend are marked in red, and the reason is written under the field. Mend them and publish again.
+</Accordion>
+<Accordion title="The greeting did not arrive">
+**New incoming conversation** starts once for each contact on the channel. Whoever has already written to the number does not start it again. Try from another phone.
+</Accordion>
+<Accordion title="The workflow stopped in the middle">
+When somebody on the team replies in the conversation, the workflow leaves it, so that the two do not write together.
+</Accordion>
+<Accordion title="It has to be stopped">
+**Pause**, at the top of the editor. Whoever is already in the middle goes on to the end, and it does not start for others.
+</Accordion>
+</AccordionGroup>

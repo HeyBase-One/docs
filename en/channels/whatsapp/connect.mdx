@@ -1,0 +1,125 @@
+---
+title: "Connect a WhatsApp number"
+description: "Two ways to connect a number, what to prepare, and how to check that it works."
+---
+
+Once connected, every message sent to the number comes into the inbox, and the reply goes out from it. First choose how the number will work, because it decides what you do in Meta's window.
+
+## Choose a way
+
+| | Only in HeyBase | In the app too |
+|---|---|---|
+| Who it suits | A new number, or one the whole team will answer from in HeyBase | A number you go on writing from on the phone, in the WhatsApp Business app |
+| Writing from the phone | No | Yes, and the same conversation is seen in both places |
+| Chats from before the connection | Not brought in | Not brought in |
+| Two-step verification PIN | Sometimes asked for | Not asked for |
+
+## Before you start
+
+- Your role is **Admin**, and the plan has room for another channel.
+- A Facebook sign-in of a person who manages the business's Meta Business account. If there is no such account, it is created along the way.
+- The business's legal name, the address, and a display name that fits the business's name. Contacts will see the display name.
+- Ad blockers and pop-up blockers are off for this page.
+
+<Warning>
+A number that was connected to another workspace in HeyBase is deleted there first. Disconnecting is not enough.
+</Warning>
+
+## Connect
+
+<Tabs>
+<Tab title="Only in HeyBase">
+
+The number has to receive an SMS or a call now, in order to verify it. If it is in the WhatsApp Business app, turn off two-step verification there first.
+
+<Steps>
+<Step title="Open the connection">
+**Settings**, **Channels**, then **Add channel**. Press **WhatsApp**, and the panel **Connect a WhatsApp number** opens.
+</Step>
+<Step title="Go through Meta's window">
+Press **Get started**. In the window that opens, sign in with Facebook, choose or create the business account, choose the number and verify it.
+</Step>
+<Step title="Wait for it to finish">
+Meta's window closes, and HeyBase carries on by itself. It says **Connecting the number…** Do not press again.
+</Step>
+<Step title="The number is connected">
+**The number is connected.** appears, and the number is in the list with the status **Active**.
+</Step>
+</Steps>
+
+</Tab>
+<Tab title="In the app too">
+
+The number works now in the WhatsApp Business app, and the phone is next to you. A number in the regular WhatsApp app is not suitable.
+
+<Steps>
+<Step title="Open the connection">
+**Settings**, **Channels**, **Add channel**, **WhatsApp**, then **Get started**.
+</Step>
+<Step title="Connect the existing account">
+In Meta's window choose to connect the existing WhatsApp Business account, and confirm on the phone when Meta asks.
+</Step>
+<Step title="Do not share chats">
+When Meta asks about sharing the chats, choose not to share.
+</Step>
+<Step title="Read the rules and finish">
+The title **The number is connected through the WhatsApp Business app** appears. Press **Done**.
+</Step>
+</Steps>
+
+<Warning>
+The phone stays connected to the internet, and the app is opened at least once every 14 days. Otherwise Meta disconnects the number.
+</Warning>
+
+Group chats, and what is sent or received on linked Windows or WearOS devices, do not reach HeyBase.
+
+</Tab>
+</Tabs>
+
+<Frame caption="The connect panel: what to prepare, and the button that opens Meta's window">
+<img src="/images/en/connect-whatsapp.png" alt="The Connect a WhatsApp number panel, with a list of what is needed and the Get started button" width="360" />
+</Frame>
+
+## Check that it works
+
+<Steps>
+<Step title="Send the number a message">
+From a private phone. It appears in the inbox.
+</Step>
+<Step title="Reply from HeyBase">
+The reply reaches the phone.
+</Step>
+</Steps>
+
+## If something stops
+
+In most cases the channel is not created, and no channel is left half connected: put it right, and press **Get started** again.
+
+<AccordionGroup>
+<Accordion title="It asks for a PIN">
+It says **Enter the two-step verification PIN of this number.** This is a six-digit PIN that belongs to the number at WhatsApp, not the code that came by SMS. Type it and press **Continue**. Meta's window opens again, and you choose the same number in it.
+
+Do not know the PIN? Go into WhatsApp Manager, at Meta, open the number, reset two-step verification and set a new PIN.
+</Accordion>
+<Accordion title="Meta's window does not open">
+The browser blocked it. Allow pop-up windows for the site and press again.
+</Accordion>
+<Accordion title="The connection was not completed">
+It says **The connection was not completed.** Meta's window was closed before the end, or an ad blocker stopped it. Turn off the blocker and refresh the page.
+</Accordion>
+<Accordion title="The number is connected somewhere else">
+It says **This number is already connected to another workspace. Delete the channel there first.** Delete the channel there and come back.
+</Accordion>
+<Accordion title="There is no room in the plan">
+The window **You have reached your channel limit** opens. Every channel that was not deleted takes a place, a disconnected one too.
+</Accordion>
+</AccordionGroup>
+
+## What to do next
+
+- Make sure in WhatsApp Manager, at Meta, that the account has a payment method. Without one Meta may refuse messages.
+- Another number is connected the same way. It is a separate channel, with conversations of its own.
+
+<Card title="Build your first workflow" icon="workflow" href="/en/automations/build" horizontal>
+A greeting with two buttons for whoever writes for the first time.
+</Card>
