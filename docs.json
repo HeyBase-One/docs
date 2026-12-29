@@ -1,0 +1,8 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "HeyBase",
+  "colors": { "primary": "#141414" },
+  "api": { "playground": { "proxy": false } },
+  "navigation": { "pages": ["index"] }
+}
