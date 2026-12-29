@@ -1,0 +1,772 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HeyBase API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.heybase.co.il/v1"
+    }
+  ],
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/workspace": {
+      "get": {
+        "operationId": "getWorkspace",
+        "summary": "פרטי סביבת העבודה",
+        "description": "סביבת העבודה שהמפתח שייך לה: השם, אזור הזמן ושעות הפעילות.",
+        "tags": [
+          "סביבת העבודה"
+        ],
+        "responses": {
+          "200": {
+            "description": "הקריאה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "‏true כשהקריאה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Workspace"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-8888-7000-8000-000000000008",
+                    "name": "מרפאת גל",
+                    "timeZone": "Asia/Jerusalem",
+                    "officeHours": [
+                      {
+                        "day": "sunday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "monday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "tuesday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "wednesday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "thursday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "friday",
+                        "open": false,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "saturday",
+                        "open": false,
+                        "from": "09:00",
+                        "to": "17:00"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה לא תקינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is not valid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "There is no such field in this call."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "המפתח חסר, שגוי או נמחק.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The key is missing, wrong or deleted."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בגלל תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted because of a payment."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה בתהליך מחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is being deleted."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "יותר מדי קריאות בדקה. Retry-After אומר כמה שניות לחכות.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "תקלה ב־HeyBase.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "A fault in HeyBase."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "אי אפשר לענות עכשיו. Retry-After אומר כמה שניות לחכות.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "listUsers",
+        "summary": "כל המשתמשים",
+        "description": "המשתמשים של סביבת העבודה, עם התפקיד של כל אחד. כולם חוזרים בתשובה אחת.",
+        "tags": [
+          "משתמשים"
+        ],
+        "responses": {
+          "200": {
+            "description": "הקריאה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "‏true כשהקריאה הצליחה."
+                    },
+                    "data": {
+                      "type": "array",
+                      "description": "המשתמשים.",
+                      "items": {
+                        "$ref": "#/components/schemas/User"
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "0199a1c0-aaaa-7000-8000-000000000011",
+                      "name": "נועה לוי",
+                      "email": "noa@example.com",
+                      "role": "admin",
+                      "status": "active"
+                    },
+                    {
+                      "id": "0199a1c0-aaaa-7000-8000-000000000012",
+                      "name": "דן כהן",
+                      "email": "dan@example.com",
+                      "role": "member",
+                      "status": "active"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה לא תקינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is not valid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "There is no such field in this call."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "המפתח חסר, שגוי או נמחק.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The key is missing, wrong or deleted."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בגלל תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted because of a payment."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה בתהליך מחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is being deleted."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "יותר מדי קריאות בדקה. Retry-After אומר כמה שניות לחכות.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "תקלה ב־HeyBase.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "A fault in HeyBase."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "אי אפשר לענות עכשיו. Retry-After אומר כמה שניות לחכות.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}": {
+      "get": {
+        "operationId": "getUser",
+        "summary": "משתמש אחד",
+        "description": "משתמש אחד של סביבת העבודה, לפי המזהה שלו.",
+        "tags": [
+          "משתמשים"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "המזהה של המשתמש, מתוך הרשימה של כל המשתמשים.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-aaaa-7000-8000-000000000011"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "הקריאה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "‏true כשהקריאה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-aaaa-7000-8000-000000000011",
+                    "name": "נועה לוי",
+                    "email": "noa@example.com",
+                    "role": "admin",
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה לא תקינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is not valid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "There is no such field in this call."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "המפתח חסר, שגוי או נמחק.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The key is missing, wrong or deleted."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בגלל תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted because of a payment."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה בתהליך מחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is being deleted."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "אין משתמש כזה בסביבת העבודה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "There is no such thing in the workspace, or no such address."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "יותר מדי קריאות בדקה. Retry-After אומר כמה שניות לחכות.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "תקלה ב־HeyBase.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "A fault in HeyBase."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "אי אפשר לענות עכשיו. Retry-After אומר כמה שניות לחכות.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "מפתח ה־API של סביבת העבודה, ולפניו המילה Bearer."
+      }
+    },
+    "schemas": {
+      "Workspace": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "המזהה של סביבת העבודה.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "השם של סביבת העבודה."
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "אזור הזמן, בשם של IANA."
+          },
+          "officeHours": {
+            "type": "array",
+            "description": "שעות הפעילות, יום אחר יום, מיום ראשון.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "description": "היום בשבוע.",
+                  "enum": [
+                    "sunday",
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday"
+                  ]
+                },
+                "open": {
+                  "type": "boolean",
+                  "description": "‏true ביום שהעסק פתוח בו."
+                },
+                "from": {
+                  "type": "string",
+                  "description": "שעת הפתיחה, באזור הזמן של סביבת העבודה."
+                },
+                "to": {
+                  "type": "string",
+                  "description": "שעת הסגירה."
+                }
+              },
+              "required": [
+                "day",
+                "open",
+                "from",
+                "to"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "timeZone",
+          "officeHours"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "המזהה של המשתמש בסביבת העבודה הזאת.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "השם של המשתמש. null כשאין לו שם."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "כתובת האימייל."
+          },
+          "role": {
+            "type": "string",
+            "description": "התפקיד: admin הוא מנהל ראשי, manager הוא מנהל, member הוא נציג. ייתכן שיתווספו תפקידים אחרים, ולכן קוד לא נשבר על ערך שהוא לא מכיר.",
+            "examples": [
+              "admin",
+              "manager",
+              "member"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "‏inactive הוא משתמש שהגישה שלו הושהתה.",
+            "enum": [
+              "active",
+              "inactive"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "status"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "‏false כשהקריאה נדחתה."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "messageKey": {
+                "type": "string",
+                "description": "המילה של השגיאה. היא לא משתנה, ולפיה כותבים קוד."
+              },
+              "message": {
+                "type": "string",
+                "description": "משפט שמסביר מה קרה."
+              },
+              "invalidParams": {
+                "type": "object",
+                "description": "השדות שנדחו, כשהבקשה לא תקינה.",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "messageKey",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ]
+      }
+    }
+  }
+}

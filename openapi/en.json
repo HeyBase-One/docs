@@ -1,0 +1,772 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HeyBase API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://api.heybase.co.il/v1"
+    }
+  ],
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/workspace": {
+      "get": {
+        "operationId": "getWorkspace",
+        "summary": "Get the workspace",
+        "description": "The workspace that the key belongs to: its name, time zone and office hours.",
+        "tags": [
+          "Workspace"
+        ],
+        "responses": {
+          "200": {
+            "description": "The call succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "true when the call succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Workspace"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-8888-7000-8000-000000000008",
+                    "name": "Gal Clinic",
+                    "timeZone": "Asia/Jerusalem",
+                    "officeHours": [
+                      {
+                        "day": "sunday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "monday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "tuesday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "wednesday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "thursday",
+                        "open": true,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "friday",
+                        "open": false,
+                        "from": "09:00",
+                        "to": "17:00"
+                      },
+                      {
+                        "day": "saturday",
+                        "open": false,
+                        "from": "09:00",
+                        "to": "17:00"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is not valid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "There is no such field in this call."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The key is missing, wrong or deleted."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted because of a payment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted because of a payment."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is being deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is being deleted."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many calls in a minute. Retry-After says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "A fault in HeyBase.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "A fault in HeyBase."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "There is no answer right now. Retry-After says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users": {
+      "get": {
+        "operationId": "listUsers",
+        "summary": "List users",
+        "description": "The users of the workspace, with the role of each. All of them come back in one answer.",
+        "tags": [
+          "Users"
+        ],
+        "responses": {
+          "200": {
+            "description": "The call succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "true when the call succeeded."
+                    },
+                    "data": {
+                      "type": "array",
+                      "description": "The users.",
+                      "items": {
+                        "$ref": "#/components/schemas/User"
+                      }
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "0199a1c0-aaaa-7000-8000-000000000011",
+                      "name": "Noa Levi",
+                      "email": "noa@example.com",
+                      "role": "admin",
+                      "status": "active"
+                    },
+                    {
+                      "id": "0199a1c0-aaaa-7000-8000-000000000012",
+                      "name": "Dan Cohen",
+                      "email": "dan@example.com",
+                      "role": "member",
+                      "status": "active"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is not valid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "There is no such field in this call."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The key is missing, wrong or deleted."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted because of a payment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted because of a payment."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is being deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is being deleted."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many calls in a minute. Retry-After says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "A fault in HeyBase.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "A fault in HeyBase."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "There is no answer right now. Retry-After says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}": {
+      "get": {
+        "operationId": "getUser",
+        "summary": "Get a user",
+        "description": "One user of the workspace, by id.",
+        "tags": [
+          "Users"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "description": "The id of the user, from the list of all users.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-aaaa-7000-8000-000000000011"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The call succeeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "true when the call succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/User"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-aaaa-7000-8000-000000000011",
+                    "name": "Noa Levi",
+                    "email": "noa@example.com",
+                    "role": "admin",
+                    "status": "active"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is not valid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is not valid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "There is no such field in this call."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The key is missing, wrong or deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The key is missing, wrong or deleted."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted because of a payment.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted because of a payment."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is being deleted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is being deleted."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "There is no such user in the workspace.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "There is no such thing in the workspace, or no such address."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many calls in a minute. Retry-After says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "A fault in HeyBase.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "A fault in HeyBase."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "There is no answer right now. Retry-After says how many seconds to wait.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "The workspace's API key, with the word Bearer before it."
+      }
+    },
+    "schemas": {
+      "Workspace": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the workspace.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the workspace."
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "The time zone, by its IANA name."
+          },
+          "officeHours": {
+            "type": "array",
+            "description": "The office hours, day by day, from Sunday.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string",
+                  "description": "The day of the week.",
+                  "enum": [
+                    "sunday",
+                    "monday",
+                    "tuesday",
+                    "wednesday",
+                    "thursday",
+                    "friday",
+                    "saturday"
+                  ]
+                },
+                "open": {
+                  "type": "boolean",
+                  "description": "true on a day the business is open."
+                },
+                "from": {
+                  "type": "string",
+                  "description": "The opening time, in the workspace's time zone."
+                },
+                "to": {
+                  "type": "string",
+                  "description": "The closing time."
+                }
+              },
+              "required": [
+                "day",
+                "open",
+                "from",
+                "to"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "timeZone",
+          "officeHours"
+        ]
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The id of the user in this workspace.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The user's name. null when there is none."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The email address."
+          },
+          "role": {
+            "type": "string",
+            "description": "The role: Admin, Manager or Member. Other roles may be added, so code does not break on a value it does not know.",
+            "examples": [
+              "admin",
+              "manager",
+              "member"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "inactive is a user whose access was suspended.",
+            "enum": [
+              "active",
+              "inactive"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "role",
+          "status"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "false when the call was refused."
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "messageKey": {
+                "type": "string",
+                "description": "The word of the error. It does not change, and code is written by it."
+              },
+              "message": {
+                "type": "string",
+                "description": "A sentence that explains what happened."
+              },
+              "invalidParams": {
+                "type": "object",
+                "description": "The fields that were refused, when the request is not valid.",
+                "additionalProperties": true
+              }
+            },
+            "required": [
+              "messageKey",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "success",
+          "error"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+---
+title: "מגבלת קריאות"
+description: "כמה קריאות אפשר לשלוח בדקה, ומה עושים כשעוברים."
+---
+
+| למי | קריאות בדקה |
+|---|---|
+| מפתח אחד | 500 |
+| סביבת עבודה, כל המפתחות יחד | 1,000 |
+
+המגבלה זהה בכל המסלולים, ואין מגבלה יומית.
+
+## מה כתוב בתשובה
+
+| כותרת | מה היא אומרת |
+|---|---|
+| `X-RateLimit-Limit` | כמה קריאות מותרות בדקה |
+| `X-RateLimit-Remaining` | כמה נשארו |
+| `X-RateLimit-Reset` | מתי הספירה מתחילה מחדש, בשניות מאז 1970 |
+
+## כשעוברים את המגבלה
+
+חוזרת תשובה עם הסטטוס 429, והקריאה לא עשתה דבר. הכותרת `Retry-After` אומרת כמה שניות לחכות. מחכים, ושולחים שוב.
+
+```javascript
+async function call(url, options) {
+  const answer = await fetch(url, options);
+  if (answer.status !== 429) return answer;
+  const seconds = Number(answer.headers.get('Retry-After') ?? 1);
+  await new Promise((done) => setTimeout(done, seconds * 1000));
+  return call(url, options);
+}
+```

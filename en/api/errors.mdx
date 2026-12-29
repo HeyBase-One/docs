@@ -1,0 +1,43 @@
+---
+title: "Errors"
+description: "What a refused call looks like, what each status says, and when to send again."
+---
+
+A call that was refused changed nothing. In its answer `success` is `false`, and `error` says what happened:
+
+```json
+{
+  "success": false,
+  "error": {
+    "messageKey": "not_found",
+    "message": "There is no such thing in the workspace, or no such address."
+  }
+}
+```
+
+| Field | What it is |
+|---|---|
+| `messageKey` | The word of the error. It does not change, and code is written by it |
+| `message` | A sentence that explains, for whoever reads. It may change |
+| `invalidParams` | The fields that were refused, when the request is not valid |
+
+## The statuses
+
+| Status | What happened | What to do |
+|---|---|---|
+| 400 | The request is not valid | Correct it by `invalidParams` |
+| 401 | The key is missing, wrong or deleted | Check the key |
+| 402 | The workspace is restricted because of a payment | Settle the payment in HeyBase |
+| 403 | The workspace is being deleted | Cancel the deletion in HeyBase |
+| 404 | There is no such thing in the workspace, or no such address | Check the id and the address |
+| 429 | [Too many calls](/en/api/rate-limits) | Wait by `Retry-After` |
+| 500 | A fault in HeyBase | Send again after a wait |
+| 503 | There is no answer right now | Wait by `Retry-After` |
+
+## Before you send again
+
+When no answer arrived, a call that reads can be sent again safely.
+
+## When you contact support
+
+Every answer has an `X-Request-Id` header. Send it with your question.

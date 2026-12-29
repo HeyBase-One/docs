@@ -1,0 +1,41 @@
+---
+title: "API key"
+description: "How to create a key, how to send it, and how to keep it safe."
+---
+
+A key opens one workspace, and only that one. It belongs to the business and not to a person: it goes on working after whoever created it has left.
+
+## Create a key
+
+<Steps>
+<Step title="Open the keys">
+**Settings**, then **API keys**. The page appears to an **Admin**.
+</Step>
+<Step title="Give it a name">
+Press **Add API key** and write a name that says which system will use it, for example "Online store".
+</Step>
+<Step title="Copy and keep it">
+The key is shown once. Copy it to a safe place. If it is lost, create another and delete the one before it.
+</Step>
+</Steps>
+
+## Send it
+
+In every call, in the `Authorization` header, after the word `Bearer`:
+
+```bash
+curl https://api.heybase.co.il/v1/users \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+A key begins with `hbk_`. A key that is sent inside the address is not read, and the call is refused.
+
+## Keep it safe
+
+<Warning>
+Whoever holds a key can do everything the calls do. A key is kept on a server, and not in the code of a website, in a phone app or in a code repository.
+</Warning>
+
+- Each system has a key of its own, so that one can be stopped without stopping the others.
+- You suspect a key has leaked? Delete it. Its next call is refused.
+- To replace a key with no break: create a new one, move the system to it, and then delete the old one.

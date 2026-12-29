@@ -20,6 +20,21 @@
   "icons": {
     "library": "lucide"
   },
+  "api": {
+    "playground": {
+      "display": "interactive",
+      "proxy": false
+    },
+    "examples": {
+      "languages": [
+        "bash",
+        "javascript",
+        "python",
+        "php"
+      ],
+      "defaults": "required"
+    }
+  },
   "background": {
     "color": {
       "light": "#FFFFFF",
@@ -31,21 +46,70 @@
       {
         "language": "en",
         "default": true,
-        "pages": [
-          "en/index"
+        "tabs": [
+          {
+            "tab": "API",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "en/api/overview",
+                  "en/api/authentication",
+                  "en/api/rate-limits",
+                  "en/api/errors"
+                ]
+              },
+              {
+                "group": "Workspace",
+                "pages": [
+                  "en/api/get-workspace"
+                ]
+              },
+              {
+                "group": "Users",
+                "pages": [
+                  "en/api/list-users",
+                  "en/api/get-user"
+                ]
+              }
+            ]
+          }
         ]
       },
       {
         "language": "he",
-        "pages": [
-          "he/index"
+        "tabs": [
+          {
+            "tab": "API",
+            "icon": "code",
+            "groups": [
+              {
+                "group": "מתחילים",
+                "pages": [
+                  "he/api/overview",
+                  "he/api/authentication",
+                  "he/api/rate-limits",
+                  "he/api/errors"
+                ]
+              },
+              {
+                "group": "סביבת העבודה",
+                "pages": [
+                  "he/api/get-workspace"
+                ]
+              },
+              {
+                "group": "משתמשים",
+                "pages": [
+                  "he/api/list-users",
+                  "he/api/get-user"
+                ]
+              }
+            ]
+          }
         ]
       }
     ]
-  },
-  "api": {
-    "playground": {
-      "proxy": false
-    }
   }
 }

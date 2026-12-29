@@ -1,0 +1,33 @@
+---
+title: "Rate limits"
+description: "How many calls can be sent in a minute, and what to do when you go over."
+---
+
+| For whom | Calls in a minute |
+|---|---|
+| One key | 500 |
+| A workspace, all its keys together | 1,000 |
+
+The limit is the same on every plan, and there is no daily limit.
+
+## What the answer says
+
+| Header | What it says |
+|---|---|
+| `X-RateLimit-Limit` | How many calls are allowed in a minute |
+| `X-RateLimit-Remaining` | How many are left |
+| `X-RateLimit-Reset` | When the count starts again, in seconds since 1970 |
+
+## When you go over
+
+An answer with the status 429 comes back, and the call did nothing. The `Retry-After` header says how many seconds to wait. Wait, and send it again.
+
+```javascript
+async function call(url, options) {
+  const answer = await fetch(url, options);
+  if (answer.status !== 429) return answer;
+  const seconds = Number(answer.headers.get('Retry-After') ?? 1);
+  await new Promise((done) => setTimeout(done, seconds * 1000));
+  return call(url, options);
+}
+```
