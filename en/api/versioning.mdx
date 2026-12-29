@@ -1,0 +1,22 @@
+---
+title: "Versioning"
+description: "How the HeyBase API is versioned."
+---
+
+The API version is part of the request path:
+
+```text
+https://api.heybase.co.il/v1/...
+```
+
+## Current version
+
+The current version is **v1**.
+
+## Changes within a version
+
+New endpoints, new optional parameters and new response fields can be added to `v1` at any time. Your integration should ignore fields and values it does not recognize.
+
+## Breaking changes
+
+Changes that can break an existing integration, such as removing a field or changing its type, are released under a new version.

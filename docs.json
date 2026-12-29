@@ -49,6 +49,7 @@
                 "pages": [
                   "en/api/overview",
                   "en/api/authentication",
+                  "en/api/versioning",
                   "en/api/rate-limits",
                   "en/api/errors"
                 ]
@@ -95,6 +96,7 @@
                 "pages": [
                   "he/api/overview",
                   "he/api/authentication",
+                  "he/api/versioning",
                   "he/api/rate-limits",
                   "he/api/errors"
                 ]
@@ -143,7 +145,11 @@
   "contextual": {
     "options": [
       "copy",
-      "view"
+      "view",
+      "chatgpt",
+      "claude",
+      "cursor",
+      "vscode"
     ],
     "display": "header"
   }
