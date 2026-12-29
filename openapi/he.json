@@ -18,14 +18,14 @@
     "/workspace": {
       "get": {
         "operationId": "getWorkspace",
-        "summary": "פרטי סביבת העבודה",
-        "description": "סביבת העבודה שהמפתח שייך לה: השם, אזור הזמן ושעות הפעילות.",
+        "summary": "שליפת סביבת עבודה",
+        "description": "מחזיר את פרטי סביבת העבודה שהמפתח שייך אליה.",
         "tags": [
           "סביבת העבודה"
         ],
         "responses": {
           "200": {
-            "description": "הקריאה הצליחה.",
+            "description": "הבקשה הצליחה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -33,10 +33,11 @@
                   "properties": {
                     "success": {
                       "type": "boolean",
-                      "description": "‏true כשהקריאה הצליחה."
+                      "description": "האם הבקשה הצליחה."
                     },
                     "data": {
-                      "$ref": "#/components/schemas/Workspace"
+                      "$ref": "#/components/schemas/Workspace",
+                      "description": ""
                     }
                   },
                   "required": [
@@ -230,14 +231,14 @@
     "/users": {
       "get": {
         "operationId": "listUsers",
-        "summary": "כל המשתמשים",
-        "description": "המשתמשים של סביבת העבודה, עם התפקיד של כל אחד. כולם חוזרים בתשובה אחת.",
+        "summary": "שליפת משתמשים",
+        "description": "מחזיר את כל המשתמשים בסביבת העבודה.",
         "tags": [
           "משתמשים"
         ],
         "responses": {
           "200": {
-            "description": "הקריאה הצליחה.",
+            "description": "הבקשה הצליחה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -245,11 +246,11 @@
                   "properties": {
                     "success": {
                       "type": "boolean",
-                      "description": "‏true כשהקריאה הצליחה."
+                      "description": "האם הבקשה הצליחה."
                     },
                     "data": {
                       "type": "array",
-                      "description": "המשתמשים.",
+                      "description": "רשימת המשתמשים.",
                       "items": {
                         "$ref": "#/components/schemas/User"
                       }
@@ -413,8 +414,8 @@
     "/users/{userId}": {
       "get": {
         "operationId": "getUser",
-        "summary": "משתמש אחד",
-        "description": "משתמש אחד של סביבת העבודה, לפי המזהה שלו.",
+        "summary": "שליפת משתמש",
+        "description": "מחזיר משתמש אחד לפי מזהה.",
         "tags": [
           "משתמשים"
         ],
@@ -423,7 +424,7 @@
             "name": "userId",
             "in": "path",
             "required": true,
-            "description": "המזהה של המשתמש, מתוך הרשימה של כל המשתמשים.",
+            "description": "המזהה הייחודי של המשתמש.",
             "schema": {
               "type": "string",
               "format": "uuid"
@@ -433,7 +434,7 @@
         ],
         "responses": {
           "200": {
-            "description": "הקריאה הצליחה.",
+            "description": "הבקשה הצליחה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -441,10 +442,11 @@
                   "properties": {
                     "success": {
                       "type": "boolean",
-                      "description": "‏true כשהקריאה הצליחה."
+                      "description": "האם הבקשה הצליחה."
                     },
                     "data": {
-                      "$ref": "#/components/schemas/User"
+                      "$ref": "#/components/schemas/User",
+                      "description": ""
                     }
                   },
                   "required": [
@@ -616,7 +618,7 @@
       "apiKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "מפתח ה־API של סביבת העבודה, ולפניו המילה Bearer."
+        "description": "כותרת אימות במבנה `Bearer <token>`, כאשר `<token>` הוא מפתח ה־API."
       }
     },
     "schemas": {
@@ -625,20 +627,20 @@
         "properties": {
           "id": {
             "type": "string",
-            "description": "המזהה של סביבת העבודה.",
+            "description": "המזהה הייחודי של סביבת העבודה.",
             "format": "uuid"
           },
           "name": {
             "type": "string",
-            "description": "השם של סביבת העבודה."
+            "description": "שם סביבת העבודה."
           },
           "timeZone": {
             "type": "string",
-            "description": "אזור הזמן, בשם של IANA."
+            "description": "אזור זמן לפי IANA, למשל `Asia/Jerusalem`."
           },
           "officeHours": {
             "type": "array",
-            "description": "שעות הפעילות, יום אחר יום, מיום ראשון.",
+            "description": "שעות הפעילות לכל יום בשבוע, החל מיום ראשון.",
             "items": {
               "type": "object",
               "properties": {
@@ -657,7 +659,7 @@
                 },
                 "open": {
                   "type": "boolean",
-                  "description": "‏true ביום שהעסק פתוח בו."
+                  "description": "האם העסק פתוח ביום זה."
                 },
                 "from": {
                   "type": "string",
@@ -665,7 +667,7 @@
                 },
                 "to": {
                   "type": "string",
-                  "description": "שעת הסגירה."
+                  "description": "שעת הסגירה, באזור הזמן של סביבת העבודה."
                 }
               },
               "required": [
@@ -689,7 +691,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "description": "המזהה של המשתמש בסביבת העבודה הזאת.",
+            "description": "המזהה הייחודי של המשתמש בסביבת העבודה.",
             "format": "uuid"
           },
           "name": {
@@ -697,18 +699,18 @@
               "string",
               "null"
             ],
-            "description": "השם של המשתמש. null כשאין לו שם."
+            "description": "שם מלא, או `null` אם לא הוגדר."
           },
           "email": {
             "type": [
               "string",
               "null"
             ],
-            "description": "כתובת האימייל."
+            "description": "כתובת אימייל."
           },
           "role": {
             "type": "string",
-            "description": "התפקיד: admin הוא מנהל ראשי, manager הוא מנהל, member הוא נציג. ייתכן שיתווספו תפקידים אחרים, ולכן קוד לא נשבר על ערך שהוא לא מכיר.",
+            "description": "תפקיד המשתמש. ייתכן שיתווספו תפקידים בעתיד.",
             "examples": [
               "admin",
               "manager",
@@ -717,7 +719,7 @@
           },
           "status": {
             "type": "string",
-            "description": "‏inactive הוא משתמש שהגישה שלו הושהתה.",
+            "description": "הערך `inactive` מציין שגישת המשתמש הושעתה.",
             "enum": [
               "active",
               "inactive"

@@ -1,11 +1,4 @@
-/*
- * HeyBase's own face on the site: the fonts of the application, one family for each script, and what is left to be
- * put right in Hebrew.
- */
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600.woff2') format('woff2'); }
-@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/inter-latin-700.woff2') format('woff2'); }
+/* Mintlify's own design. What is here is the Hebrew letters, and the direction of a Hebrew page. */
 @font-face {
   font-family: 'Heebo';
   font-style: normal;
@@ -42,13 +35,23 @@
   unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
 }
 
-/* The order of the application in a Hebrew document: Heebo holds the Hebrew letters alone, so the rest falls to Inter. */
-:root { --heybase-font: 'Heebo', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-html, body, button, input, textarea { font-family: var(--heybase-font); }
-
-/* What is typed in the playground is a key, an id or a number: it reads left to right, in Hebrew too. */
-html[lang='he'] [role='dialog'] [data-component-item='dialog-content'] input:not(:placeholder-shown),
-html[lang='he'] [role='dialog'][data-component-item='dialog-content'] input:not(:placeholder-shown) { direction: ltr; text-align: right; }
-
-/* A picture that is narrower than its frame stands in the middle of it. */
-[data-component-item='frame-content'] img { margin-inline: auto; }
+html[lang='he'] body, html[lang='he'] h1, html[lang='he'] h2, html[lang='he'] h3, html[lang='he'] h4 { font-family: 'Heebo', 'Inter', sans-serif; }
+html[lang='he'] { direction: rtl; }
+html[lang='he'] pre, html[lang='he'] code { direction: ltr; }
+/* What the theme places by left and right, turned over for a Hebrew page. */
+html[lang='he'] [data-component-part='step-number'] { margin-left: 0; margin-right: -13px; }
+html[lang='he'] .step > div:last-child { padding-left: 1px; padding-right: 2rem; }
+html[lang='he'] #page-context-menu { margin-left: 0; margin-right: auto; direction: ltr; }
+html[lang='he'] .param-head > div { margin-right: 0; }
+html[lang='he'] .param-head { direction: rtl; }
+html[lang='he'] [data-component-part='field-info-pill'], html[lang='he'] [data-component-part='field-name'] { direction: ltr; }
+html[lang='he'] :not(pre) > code { unicode-bidi: isolate; }
+html[lang='he'] div:has(> .method-pill), html[lang='he'] .code-block { direction: ltr; }
+html[lang='he'] #sidebar-content { padding-left: 1rem; }
+html[lang='he'] .prose ul > li { padding-left: 0; padding-right: 2rem; }
+html[lang='he'] .prose ul > li::before { left: auto; right: 0.5rem; }
+html[lang='he'] .prose ul { padding-right: 0; }
+html[lang='he'] #pagination [data-component-part='pagination-next'] { margin-left: 0; margin-right: auto; }
+html[lang='he'] #pagination svg { transform: scaleX(-1); }
+/* A key, an id or a number is typed left to right, beside the word that stands before it. */
+html[lang='he'] [role='dialog'] div:has(> input) { direction: ltr; }

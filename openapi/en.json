@@ -18,14 +18,14 @@
     "/workspace": {
       "get": {
         "operationId": "getWorkspace",
-        "summary": "Get the workspace",
-        "description": "The workspace that the key belongs to: its name, time zone and office hours.",
+        "summary": "Get workspace",
+        "description": "Returns the details of the workspace that the API key belongs to.",
         "tags": [
           "Workspace"
         ],
         "responses": {
           "200": {
-            "description": "The call succeeded.",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -33,10 +33,11 @@
                   "properties": {
                     "success": {
                       "type": "boolean",
-                      "description": "true when the call succeeded."
+                      "description": "Indicates whether the request succeeded."
                     },
                     "data": {
-                      "$ref": "#/components/schemas/Workspace"
+                      "$ref": "#/components/schemas/Workspace",
+                      "description": ""
                     }
                   },
                   "required": [
@@ -231,13 +232,13 @@
       "get": {
         "operationId": "listUsers",
         "summary": "List users",
-        "description": "The users of the workspace, with the role of each. All of them come back in one answer.",
+        "description": "Returns all users in the workspace.",
         "tags": [
           "Users"
         ],
         "responses": {
           "200": {
-            "description": "The call succeeded.",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -245,11 +246,11 @@
                   "properties": {
                     "success": {
                       "type": "boolean",
-                      "description": "true when the call succeeded."
+                      "description": "Indicates whether the request succeeded."
                     },
                     "data": {
                       "type": "array",
-                      "description": "The users.",
+                      "description": "List of users.",
                       "items": {
                         "$ref": "#/components/schemas/User"
                       }
@@ -413,8 +414,8 @@
     "/users/{userId}": {
       "get": {
         "operationId": "getUser",
-        "summary": "Get a user",
-        "description": "One user of the workspace, by id.",
+        "summary": "Get user",
+        "description": "Returns a single user by ID.",
         "tags": [
           "Users"
         ],
@@ -423,7 +424,7 @@
             "name": "userId",
             "in": "path",
             "required": true,
-            "description": "The id of the user, from the list of all users.",
+            "description": "Unique identifier of the user.",
             "schema": {
               "type": "string",
               "format": "uuid"
@@ -433,7 +434,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The call succeeded.",
+            "description": "OK",
             "content": {
               "application/json": {
                 "schema": {
@@ -441,10 +442,11 @@
                   "properties": {
                     "success": {
                       "type": "boolean",
-                      "description": "true when the call succeeded."
+                      "description": "Indicates whether the request succeeded."
                     },
                     "data": {
-                      "$ref": "#/components/schemas/User"
+                      "$ref": "#/components/schemas/User",
+                      "description": ""
                     }
                   },
                   "required": [
@@ -616,7 +618,7 @@
       "apiKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "The workspace's API key, with the word Bearer before it."
+        "description": "Bearer authentication header of the form `Bearer <token>`, where `<token>` is your API key."
       }
     },
     "schemas": {
@@ -625,26 +627,26 @@
         "properties": {
           "id": {
             "type": "string",
-            "description": "The id of the workspace.",
+            "description": "Unique identifier of the workspace.",
             "format": "uuid"
           },
           "name": {
             "type": "string",
-            "description": "The name of the workspace."
+            "description": "Workspace name."
           },
           "timeZone": {
             "type": "string",
-            "description": "The time zone, by its IANA name."
+            "description": "IANA time zone, such as `Asia/Jerusalem`."
           },
           "officeHours": {
             "type": "array",
-            "description": "The office hours, day by day, from Sunday.",
+            "description": "Office hours for each day of the week, starting on Sunday.",
             "items": {
               "type": "object",
               "properties": {
                 "day": {
                   "type": "string",
-                  "description": "The day of the week.",
+                  "description": "Day of the week.",
                   "enum": [
                     "sunday",
                     "monday",
@@ -657,15 +659,15 @@
                 },
                 "open": {
                   "type": "boolean",
-                  "description": "true on a day the business is open."
+                  "description": "Whether the business is open on this day."
                 },
                 "from": {
                   "type": "string",
-                  "description": "The opening time, in the workspace's time zone."
+                  "description": "Opening time, in the workspace time zone."
                 },
                 "to": {
                   "type": "string",
-                  "description": "The closing time."
+                  "description": "Closing time, in the workspace time zone."
                 }
               },
               "required": [
@@ -689,7 +691,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "description": "The id of the user in this workspace.",
+            "description": "Unique identifier of the user in this workspace.",
             "format": "uuid"
           },
           "name": {
@@ -697,18 +699,18 @@
               "string",
               "null"
             ],
-            "description": "The user's name. null when there is none."
+            "description": "Full name, or `null` if not set."
           },
           "email": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The email address."
+            "description": "Email address."
           },
           "role": {
             "type": "string",
-            "description": "The role: Admin, Manager or Member. Other roles may be added, so code does not break on a value it does not know.",
+            "description": "User role. New roles may be added in the future.",
             "examples": [
               "admin",
               "manager",
@@ -717,7 +719,7 @@
           },
           "status": {
             "type": "string",
-            "description": "inactive is a user whose access was suspended.",
+            "description": "`inactive` indicates that the user's access is suspended.",
             "enum": [
               "active",
               "inactive"

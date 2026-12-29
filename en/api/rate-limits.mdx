@@ -1,33 +1,34 @@
 ---
 title: "Rate limits"
-description: "How many calls can be sent in a minute, and what to do when you go over."
+description: "Request limits and how to handle 429 responses."
 ---
 
-| For whom | Calls in a minute |
+The API limits the number of requests per minute. The limits are the same on every plan.
+
+| Scope | Requests per minute |
 |---|---|
-| One key | 500 |
-| A workspace, all its keys together | 1,000 |
+| API key | 500 |
+| Workspace, across all keys | 1,000 |
 
-The limit is the same on every plan, and there is no daily limit.
+## Response headers
 
-## What the answer says
-
-| Header | What it says |
+| Header | Description |
 |---|---|
-| `X-RateLimit-Limit` | How many calls are allowed in a minute |
-| `X-RateLimit-Remaining` | How many are left |
-| `X-RateLimit-Reset` | When the count starts again, in seconds since 1970 |
+| `X-RateLimit-Limit` | Maximum number of requests per minute. |
+| `X-RateLimit-Remaining` | Requests remaining in the current window. |
+| `X-RateLimit-Reset` | Time when the window resets, as a Unix timestamp in seconds. |
 
-## When you go over
+## Handling 429 responses
 
-An answer with the status 429 comes back, and the call did nothing. The `Retry-After` header says how many seconds to wait. Wait, and send it again.
+When you exceed a limit, the API returns `429 Too Many Requests` with a `Retry-After` header. Wait that number of seconds before retrying:
 
 ```javascript
-async function call(url, options) {
-  const answer = await fetch(url, options);
-  if (answer.status !== 429) return answer;
-  const seconds = Number(answer.headers.get('Retry-After') ?? 1);
-  await new Promise((done) => setTimeout(done, seconds * 1000));
-  return call(url, options);
+async function request(url, options, retries = 3) {
+  const response = await fetch(url, options);
+  if (response.status !== 429 || retries === 0) return response;
+
+  const seconds = Number(response.headers.get('Retry-After') ?? 1);
+  await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+  return request(url, options, retries - 1);
 }
 ```

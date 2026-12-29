@@ -1,58 +1,62 @@
 ---
-title: "The HeyBase API"
-description: "Another system reads and does in HeyBase what a person would do by hand."
+title: "Introduction"
+description: "Access your HeyBase workspace from your own systems."
 ---
 
-The API is REST: you send an HTTPS request to an address and get an answer in JSON. Every call belongs to one workspace, the one its key was created in.
+The HeyBase API is a REST API. It uses standard HTTP methods and status codes, and returns JSON.
 
-## The address
+An API key belongs to a single workspace, and every request made with it applies to that workspace.
+
+## Base URL
 
 ```text
 https://api.heybase.co.il/v1
 ```
 
-The number of the version is in the address. Within a version things are only added. A change that breaks existing code comes in a new version.
+All requests must be made over HTTPS.
 
-## The first call
+## Make your first request
 
 <Steps>
-<Step title="Create a key">
-In **Settings**, under **API keys**. [How to create a key](/en/api/authentication)
+<Step title="Create an API key">
+In HeyBase, go to **Settings** > **API keys**. See [Authentication](/en/api/authentication) for details.
 </Step>
 <Step title="Send a request">
-Put the key in place of `YOUR_API_KEY`.
+Retrieve your workspace, replacing `YOUR_API_KEY` with your key:
 
 ```bash
 curl https://api.heybase.co.il/v1/workspace \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 </Step>
-<Step title="Read the answer">
-The details of the workspace come back. The key works.
+<Step title="Check the response">
+A `200` response with your workspace details confirms that the key works.
 </Step>
 </Steps>
 
-## What an answer looks like
+## Response format
 
-Every answer has `success`. When the call succeeded, what you asked for is in `data`.
+Successful responses return `success: true` and the requested resource in `data`:
 
 ```json
 {
   "success": true,
   "data": {
     "id": "0199a1c0-8888-7000-8000-000000000008",
-    "name": "Gal Clinic"
+    "name": "Gal Clinic",
+    "timeZone": "Asia/Jerusalem"
   }
 }
 ```
 
-When it was refused, `success` is `false`, and `error` says why. [All the errors](/en/api/errors)
+Failed requests return `success: false` and an `error` object. See [Errors](/en/api/errors).
 
-## What all calls share
+## Conventions
 
-| What | How |
-|---|---|
-| Names of fields | <code>camelCase</code>, for example `timeZone` |
-| Date and time | ISO 8601 in UTC, for example `2026-12-29T09:14:09Z` |
-| Ids | Text. Keep it as it is |
-| A call that was refused | Changed nothing |
+- Field names use `camelCase`.
+- Timestamps are in UTC, in ISO 8601 format: `2026-12-29T09:14:09Z`.
+- IDs are strings. Store them as returned.
+
+## Versioning
+
+The API version is part of the URL. New fields and endpoints can be added to `v1` at any time. Breaking changes are released under a new version.

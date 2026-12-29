@@ -1,12 +1,11 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "version": 2,
   "name": "HeyBase",
   "colors": {
     "primary": "#FE3265",
     "light": "#FE3265",
-    "dark": "#D3134A"
+    "dark": "#FE3265"
   },
   "logo": {
     "light": "/logo/heybase.png",
@@ -35,12 +34,6 @@
       "defaults": "required"
     }
   },
-  "background": {
-    "color": {
-      "light": "#FFFFFF",
-      "dark": "#FFFFFF"
-    }
-  },
   "navigation": {
     "languages": [
       {
@@ -48,7 +41,7 @@
         "default": true,
         "tabs": [
           {
-            "tab": "API",
+            "tab": "API Reference",
             "icon": "code",
             "groups": [
               {
@@ -61,31 +54,44 @@
                 ]
               },
               {
-                "group": "Workspace",
+                "group": "HeyBase API",
                 "pages": [
-                  "en/api/get-workspace"
-                ]
-              },
-              {
-                "group": "Users",
-                "pages": [
-                  "en/api/list-users",
-                  "en/api/get-user"
+                  {
+                    "group": "Workspace",
+                    "pages": [
+                      "en/api/get-workspace"
+                    ]
+                  },
+                  {
+                    "group": "Users",
+                    "expanded": true,
+                    "pages": [
+                      "en/api/list-users",
+                      "en/api/get-user"
+                    ]
+                  }
                 ]
               }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "primary": {
+            "type": "button",
+            "label": "Dashboard",
+            "href": "https://app.heybase.co.il"
+          }
+        }
       },
       {
         "language": "he",
         "tabs": [
           {
-            "tab": "API",
+            "tab": "תיעוד API",
             "icon": "code",
             "groups": [
               {
-                "group": "מתחילים",
+                "group": "תחילת עבודה",
                 "pages": [
                   "he/api/overview",
                   "he/api/authentication",
@@ -94,22 +100,51 @@
                 ]
               },
               {
-                "group": "סביבת העבודה",
+                "group": "ה־API של HeyBase",
                 "pages": [
-                  "he/api/get-workspace"
-                ]
-              },
-              {
-                "group": "משתמשים",
-                "pages": [
-                  "he/api/list-users",
-                  "he/api/get-user"
+                  {
+                    "group": "סביבת עבודה",
+                    "pages": [
+                      "he/api/get-workspace"
+                    ]
+                  },
+                  {
+                    "group": "משתמשים",
+                    "expanded": true,
+                    "pages": [
+                      "he/api/list-users",
+                      "he/api/get-user"
+                    ]
+                  }
                 ]
               }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "primary": {
+            "type": "button",
+            "label": "לאפליקציה",
+            "href": "https://app.heybase.co.il"
+          }
+        }
       }
     ]
+  },
+  "fonts": {
+    "heading": {
+      "family": "Inter",
+      "weight": 700
+    },
+    "body": {
+      "family": "Inter"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view"
+    ],
+    "display": "header"
   }
 }

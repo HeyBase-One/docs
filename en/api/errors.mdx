@@ -1,43 +1,41 @@
 ---
 title: "Errors"
-description: "What a refused call looks like, what each status says, and when to send again."
+description: "Error format, status codes and retries."
 ---
 
-A call that was refused changed nothing. In its answer `success` is `false`, and `error` says what happened:
+The API uses standard HTTP status codes. `2xx` codes indicate success, `4xx` codes indicate a problem with the request, and `5xx` codes indicate a problem on our side.
+
+## Error object
 
 ```json
 {
   "success": false,
   "error": {
-    "messageKey": "not_found",
-    "message": "There is no such thing in the workspace, or no such address."
+    "messageKey": "unauthorized",
+    "message": "The key is missing, wrong or deleted."
   }
 }
 ```
 
-| Field | What it is |
+| Field | Description |
 |---|---|
-| `messageKey` | The word of the error. It does not change, and code is written by it |
-| `message` | A sentence that explains, for whoever reads. It may change |
-| `invalidParams` | The fields that were refused, when the request is not valid |
+| `messageKey` | Stable error code. Use it in your code. |
+| `message` | Human-readable explanation. The wording may change. |
+| `invalidParams` | Invalid fields and the reason for each. Returned with `400` errors when relevant. |
 
-## The statuses
+## Status codes
 
-| Status | What happened | What to do |
+| Code | Meaning | What to do |
 |---|---|---|
-| 400 | The request is not valid | Correct it by `invalidParams` |
-| 401 | The key is missing, wrong or deleted | Check the key |
-| 402 | The workspace is restricted because of a payment | Settle the payment in HeyBase |
-| 403 | The workspace is being deleted | Cancel the deletion in HeyBase |
-| 404 | There is no such thing in the workspace, or no such address | Check the id and the address |
-| 429 | [Too many calls](/en/api/rate-limits) | Wait by `Retry-After` |
-| 500 | A fault in HeyBase | Send again after a wait |
-| 503 | There is no answer right now | Wait by `Retry-After` |
+| `400` | Invalid request | Fix the fields listed in `invalidParams`. |
+| `401` | Missing or invalid API key | Check the `Authorization` header. |
+| `402` | Workspace restricted due to a billing issue | Update the payment details in HeyBase. |
+| `403` | Workspace scheduled for deletion | Cancel the deletion in HeyBase. |
+| `404` | Resource or endpoint not found | Check the ID and the URL. |
+| `429` | Rate limit exceeded | Wait for the time in `Retry-After`. See [Rate limits](/en/api/rate-limits). |
+| `500` | Server error | Retry later. |
+| `503` | Service temporarily unavailable | Wait for the time in `Retry-After`, then retry. |
 
-## Before you send again
+## Request ID
 
-When no answer arrived, a call that reads can be sent again safely.
-
-## When you contact support
-
-Every answer has an `X-Request-Id` header. Send it with your question.
+Every response includes an `X-Request-Id` header. Include it when you contact support about a request.

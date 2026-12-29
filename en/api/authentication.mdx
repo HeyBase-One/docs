@@ -1,41 +1,51 @@
 ---
-title: "API key"
-description: "How to create a key, how to send it, and how to keep it safe."
+title: "Authentication"
+description: "Authenticate requests to the HeyBase API with an API key."
 ---
 
-A key opens one workspace, and only that one. It belongs to the business and not to a person: it goes on working after whoever created it has left.
+Every request to the HeyBase API must include an API key, sent as a bearer token in the `Authorization` header.
 
-## Create a key
+## Create an API key
+
+API keys are managed in HeyBase, under **Settings** > **API keys**. Only workspace admins can access this page.
 
 <Steps>
-<Step title="Open the keys">
-**Settings**, then **API keys**. The page appears to an **Admin**.
+<Step title="Open the API keys page">
+Go to **Settings** > **API keys** and click **Add API key**.
+
+<Frame>![The API keys page](/images/api-keys-en.png)</Frame>
 </Step>
-<Step title="Give it a name">
-Press **Add API key** and write a name that says which system will use it, for example "Online store".
+<Step title="Name the key">
+Enter a name that identifies the integration, such as "Online store", and click **Create**.
+
+<Frame>![The form that creates an API key](/images/create-en.png)</Frame>
 </Step>
-<Step title="Copy and keep it">
-The key is shown once. Copy it to a safe place. If it is lost, create another and delete the one before it.
+<Step title="Copy the key">
+Copy the key and store it in a secure location, then click **Done**.
+
+<Frame>![A new API key](/images/created-en.png)</Frame>
 </Step>
 </Steps>
 
-## Send it
+<Warning>
+The full key is shown only once. If you lose it, delete it and create a new one.
+</Warning>
 
-In every call, in the `Authorization` header, after the word `Bearer`:
+## Send the key
+
+Add the key to the `Authorization` header of each request:
 
 ```bash
 curl https://api.heybase.co.il/v1/users \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
-A key begins with `hbk_`. A key that is sent inside the address is not read, and the call is refused.
+Requests with a missing or invalid key return `401`.
 
-## Keep it safe
+## Security
 
-<Warning>
-Whoever holds a key can do everything the calls do. A key is kept on a server, and not in the code of a website, in a phone app or in a code repository.
-</Warning>
+- Store API keys on your server. Never expose them in client-side code, mobile apps or public repositories.
+- Use a separate key for each integration, so you can revoke one without affecting the others.
+- If a key is compromised, delete it in HeyBase and create a new one. The old key stops working immediately.
 
-- Each system has a key of its own, so that one can be stopped without stopping the others.
-- You suspect a key has leaked? Delete it. Its next call is refused.
-- To replace a key with no break: create a new one, move the system to it, and then delete the old one.
+Each key gives access to a single workspace and stays active even if the user who created it leaves.

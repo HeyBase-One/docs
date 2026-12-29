@@ -1,33 +1,34 @@
 ---
-title: "מגבלת קריאות"
-description: "כמה קריאות אפשר לשלוח בדקה, ומה עושים כשעוברים."
+title: "הגבלת קצב"
+description: "מספר הבקשות המותר וטיפול בתשובות 429."
 ---
 
-| למי | קריאות בדקה |
+ה־API מגביל את מספר הבקשות בדקה. המגבלות זהות בכל המסלולים.
+
+| היקף | בקשות בדקה |
 |---|---|
-| מפתח אחד | 500 |
+| מפתח API | 500 |
 | סביבת עבודה, כל המפתחות יחד | 1,000 |
 
-המגבלה זהה בכל המסלולים, ואין מגבלה יומית.
+## כותרות התשובה
 
-## מה כתוב בתשובה
-
-| כותרת | מה היא אומרת |
+| כותרת | תיאור |
 |---|---|
-| `X-RateLimit-Limit` | כמה קריאות מותרות בדקה |
-| `X-RateLimit-Remaining` | כמה נשארו |
-| `X-RateLimit-Reset` | מתי הספירה מתחילה מחדש, בשניות מאז 1970 |
+| `X-RateLimit-Limit` | מספר הבקשות המרבי בדקה. |
+| `X-RateLimit-Remaining` | מספר הבקשות שנותרו בחלון הנוכחי. |
+| `X-RateLimit-Reset` | מועד איפוס החלון, כחותמת זמן Unix בשניות. |
 
-## כשעוברים את המגבלה
+## טיפול בתשובות 429
 
-חוזרת תשובה עם הסטטוס 429, והקריאה לא עשתה דבר. הכותרת `Retry-After` אומרת כמה שניות לחכות. מחכים, ושולחים שוב.
+בחריגה מהמגבלה חוזרת תשובת `429 Too Many Requests` עם הכותרת `Retry-After`. יש להמתין את מספר השניות שמופיע בה לפני שליחה חוזרת:
 
 ```javascript
-async function call(url, options) {
-  const answer = await fetch(url, options);
-  if (answer.status !== 429) return answer;
-  const seconds = Number(answer.headers.get('Retry-After') ?? 1);
-  await new Promise((done) => setTimeout(done, seconds * 1000));
-  return call(url, options);
+async function request(url, options, retries = 3) {
+  const response = await fetch(url, options);
+  if (response.status !== 429 || retries === 0) return response;
+
+  const seconds = Number(response.headers.get('Retry-After') ?? 1);
+  await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+  return request(url, options, retries - 1);
 }
 ```
