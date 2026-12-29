@@ -55,3 +55,6 @@ html[lang='he'] #pagination [data-component-part='pagination-next'] { margin-lef
 html[lang='he'] #pagination svg { transform: scaleX(-1); }
 /* A key, an id or a number is typed left to right, beside the word that stands before it. */
 html[lang='he'] [role='dialog'] div:has(> input) { direction: ltr; }
+/* The theme's assistant is not a part of the site. */
+#assistant-entry, #assistant-entry-mobile, #ask-assistant-code-block-button, #chat-assistant-sheet,
+.chat-assistant-floating-input, div:has(> div > div > #chat-assistant-textarea) { display: none !important; }
