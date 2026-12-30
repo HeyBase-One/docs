@@ -60,3 +60,5 @@ html[lang='he'] [role='dialog'] div:has(> input) { direction: ltr; }
 .chat-assistant-floating-input, div:has(> div > div > #chat-assistant-textarea) { display: none !important; }
 /* The answer of a call, and a body that is written as JSON, read left to right. */
 html[lang='he'] .shiki, html[lang='he'] [role='dialog'] textarea, html[lang='he'] [role='dialog'] [contenteditable] { direction: ltr; text-align: left; }
+/* A line of the menu that is too long for one row. */
+html[lang='he'] #sidebar-content a, html[lang='he'] #sidebar-content button, html[lang='he'] #navigation-items a, html[lang='he'] #navigation-items button { text-align: right; }
