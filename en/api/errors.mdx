@@ -12,7 +12,7 @@ The API uses standard HTTP status codes. `2xx` codes indicate success, `4xx` cod
   "success": false,
   "error": {
     "messageKey": "unauthorized",
-    "message": "The key is missing, wrong or deleted."
+    "message": "The API key is missing or invalid."
   }
 }
 ```
@@ -22,6 +22,7 @@ The API uses standard HTTP status codes. `2xx` codes indicate success, `4xx` cod
 | `messageKey` | Stable error code. Use it in your code. |
 | `message` | Human-readable explanation. The wording may change. |
 | `invalidParams` | Invalid fields and the reason for each. Returned with `400` errors when relevant. |
+| `contactIds` | IDs of the existing contacts. Returned with `409` errors when the request conflicts with them. |
 
 ## Status codes
 
@@ -32,6 +33,7 @@ The API uses standard HTTP status codes. `2xx` codes indicate success, `4xx` cod
 | `402` | Workspace restricted due to a billing issue | Update the payment details in HeyBase. |
 | `403` | Workspace scheduled for deletion | Cancel the deletion in HeyBase. |
 | `404` | Resource or endpoint not found | Check the ID and the URL. |
+| `409` | Conflict with existing data | Check `messageKey` and `contactIds`. |
 | `429` | Rate limit exceeded | Wait for the time in `Retry-After`. See [Rate limits](/en/api/rate-limits). |
 | `500` | Server error | Retry later. |
 | `503` | Service temporarily unavailable | Wait for the time in `Retry-After`, then retry. |

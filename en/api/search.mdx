@@ -1,0 +1,34 @@
+---
+title: "Search"
+description: "Find records by free text."
+---
+
+Search endpoints accept an optional `search` in the request body, a string of up to 200 characters:
+
+```json
+{
+  "search": "dana levi"
+}
+```
+
+## `search` and `filter`
+
+| Parameter | Purpose |
+|---|---|
+| `search` | Free text, matched against the main fields of the record. |
+| `filter` | Exact conditions on specific fields. See [Filtering](/en/api/filtering). |
+
+When both are sent, a result must match both:
+
+```json
+{
+  "search": "dana",
+  "filter": { "field": "isSubscribed", "operator": "is_true" },
+  "sort": [{ "field": "createdAt", "direction": "desc" }],
+  "pagination": { "limit": 50 }
+}
+```
+
+## Contacts
+
+For contacts, `search` matches the name, the phone number and the email address. Part of a value is enough. To find a contact by its full phone number, use international format, such as `+972527654321`.

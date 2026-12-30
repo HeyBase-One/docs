@@ -1,0 +1,107 @@
+---
+title: "Filtering"
+description: "Filter search results with structured conditions."
+---
+
+Search endpoints accept an optional `filter` in the request body. A filter is a condition, or a group of conditions combined with `and`, `or` and `not`.
+
+For free-text lookup, use [`search`](/en/api/search) instead. The two can be combined.
+
+## Conditions
+
+A condition has a `field`, an `operator` and, for most operators, a `value`:
+
+```json
+{
+  "filter": { "field": "lastName", "operator": "starts_with", "value": "Le" }
+}
+```
+
+Comparisons of `firstName`, `lastName`, `name` and `email` are case-insensitive. Comparisons of custom text fields are case-sensitive.
+
+## Combining conditions
+
+| Key | Matches when |
+|---|---|
+| `and` | All conditions in the list match. |
+| `or` | At least one condition in the list matches. |
+| `not` | The condition does not match. |
+
+```json
+{
+  "filter": {
+    "and": [
+      { "field": "isSubscribed", "operator": "is_true" },
+      {
+        "or": [
+          { "field": "email", "operator": "ends_with", "value": "@example.com" },
+          { "field": "fields.city", "operator": "equals", "value": "Haifa" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## Contact fields
+
+| Field | Type |
+|---|---|
+| `firstName`, `lastName`, `email` | Text |
+| `name` | Text. The first and last name together. |
+| `phoneNumber` | Text |
+| `createdAt` | Date |
+| `isSubscribed` | Boolean. Supports `is_true` and `is_false` only. |
+| `labels` | Options. The value is a list of label IDs. |
+| `fields.<name>` | The type of the custom field. `<name>` is the API name of the field. |
+
+## Operators
+
+| Type | Operators |
+|---|---|
+| Text | `equals`, `not_equals`, `contains`, `not_contains`, `starts_with`, `not_starts_with`, `ends_with`, `not_ends_with` |
+| Number | `equals`, `not_equals`, `greater_than`, `greater_or_equal`, `less_than`, `less_or_equal`, `between` |
+| Boolean | `is_true`, `is_false` |
+| Date, date and time | `on`, `not_on`, `before`, `after`, `between`, `in_window` |
+| Options | `has_any_of`, `has_all_of`, `has_none_of`, `is_exactly` |
+
+All types except `createdAt` and `isSubscribed` also support `is_empty` and `is_not_empty`.
+
+## Values
+
+- `is_empty`, `is_not_empty`, `is_true` and `is_false` do not accept a value.
+- `between` accepts a list of two values. Both are included.
+- Option operators accept a list. Select fields use option names, and `labels` uses label IDs.
+- Dates use the format `YYYY-MM-DD` and refer to the whole day in the workspace time zone. Date and time fields also accept an ISO 8601 timestamp with a time zone offset.
+- `phoneNumber` with `equals`, `not_equals`, `starts_with` or `not_starts_with` requires international format, such as `+972527654321`.
+- `in_window` accepts one of: `today`, `yesterday`, `this_week`, `last_week`, `this_month`, `last_month`, `last_7_days`, `last_30_days`, `last_90_days`, `next_7_days`, `next_30_days`.
+
+## Limits
+
+| Limit | Maximum |
+|---|---|
+| Conditions in a filter | 32 |
+| Nesting levels | 5 |
+| Values in a list | 100 |
+
+## Errors
+
+An invalid filter returns `400`, and `invalidParams` contains the path of each problem:
+
+```json
+{
+  "success": false,
+  "error": {
+    "messageKey": "invalid_request",
+    "message": "The request is invalid.",
+    "invalidParams": {
+      "filter.and[1].operator": {
+        "key": "operator_not_allowed",
+        "message": "The operator is not supported for this field."
+      }
+    }
+  }
+}
+```
+
+A custom field or a label that does not exist in the workspace returns `404`.

@@ -51,7 +51,11 @@
                   "en/api/authentication",
                   "en/api/versioning",
                   "en/api/rate-limits",
-                  "en/api/errors"
+                  "en/api/errors",
+                  "en/api/filtering",
+                  "en/api/sorting",
+                  "en/api/search",
+                  "en/api/pagination"
                 ]
               },
               {
@@ -69,6 +73,19 @@
                     "pages": [
                       "en/api/list-users",
                       "en/api/get-user"
+                    ]
+                  },
+                  {
+                    "group": "Contacts",
+                    "pages": [
+                      "en/api/search-contacts",
+                      "en/api/get-contact",
+                      "en/api/create-contact",
+                      "en/api/upsert-contact",
+                      "en/api/update-contact",
+                      "en/api/delete-contact",
+                      "en/api/subscribe-contact",
+                      "en/api/unsubscribe-contact"
                     ]
                   }
                 ]
@@ -98,7 +115,11 @@
                   "he/api/authentication",
                   "he/api/versioning",
                   "he/api/rate-limits",
-                  "he/api/errors"
+                  "he/api/errors",
+                  "he/api/filtering",
+                  "he/api/sorting",
+                  "he/api/search",
+                  "he/api/pagination"
                 ]
               },
               {
@@ -116,6 +137,19 @@
                     "pages": [
                       "he/api/list-users",
                       "he/api/get-user"
+                    ]
+                  },
+                  {
+                    "group": "אנשי קשר",
+                    "pages": [
+                      "he/api/search-contacts",
+                      "he/api/get-contact",
+                      "he/api/create-contact",
+                      "he/api/upsert-contact",
+                      "he/api/update-contact",
+                      "he/api/delete-contact",
+                      "he/api/subscribe-contact",
+                      "he/api/unsubscribe-contact"
                     ]
                   }
                 ]

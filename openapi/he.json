@@ -101,7 +101,7 @@
             }
           },
           "400": {
-            "description": "הבקשה לא תקינה.",
+            "description": "הבקשה אינה תקינה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -111,11 +111,11 @@
                   "success": false,
                   "error": {
                     "messageKey": "invalid_request",
-                    "message": "The request is not valid.",
+                    "message": "The request is invalid.",
                     "invalidParams": {
                       "limit": {
                         "key": "unknown",
-                        "message": "There is no such field in this call."
+                        "message": "Unknown parameter."
                       }
                     }
                   }
@@ -124,7 +124,7 @@
             }
           },
           "401": {
-            "description": "המפתח חסר, שגוי או נמחק.",
+            "description": "מפתח ה־API חסר או לא תקין.",
             "content": {
               "application/json": {
                 "schema": {
@@ -134,14 +134,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "unauthorized",
-                    "message": "The key is missing, wrong or deleted."
+                    "message": "The API key is missing or invalid."
                   }
                 }
               }
             }
           },
           "402": {
-            "description": "סביבת העבודה מוגבלת בגלל תשלום.",
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
             "content": {
               "application/json": {
                 "schema": {
@@ -151,14 +151,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_held",
-                    "message": "The workspace is restricted because of a payment."
+                    "message": "The workspace is restricted due to a billing issue."
                   }
                 }
               }
             }
           },
           "403": {
-            "description": "סביבת העבודה בתהליך מחיקה.",
+            "description": "סביבת העבודה מיועדת למחיקה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -168,14 +168,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_closed",
-                    "message": "The workspace is being deleted."
+                    "message": "The workspace is scheduled for deletion."
                   }
                 }
               }
             }
           },
           "429": {
-            "description": "יותר מדי קריאות בדקה. Retry-After אומר כמה שניות לחכות.",
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
             "content": {
               "application/json": {
                 "schema": {
@@ -185,14 +185,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "rate_limit_exceeded",
-                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
             }
           },
           "500": {
-            "description": "תקלה ב־HeyBase.",
+            "description": "אירעה שגיאה בלתי צפויה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -202,14 +202,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "internal_error",
-                    "message": "A fault in HeyBase."
+                    "message": "An unexpected error occurred."
                   }
                 }
               }
             }
           },
           "503": {
-            "description": "אי אפשר לענות עכשיו. Retry-After אומר כמה שניות לחכות.",
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
             "content": {
               "application/json": {
                 "schema": {
@@ -219,7 +219,7 @@
                   "success": false,
                   "error": {
                     "messageKey": "unavailable",
-                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
@@ -284,7 +284,7 @@
             }
           },
           "400": {
-            "description": "הבקשה לא תקינה.",
+            "description": "הבקשה אינה תקינה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -294,11 +294,11 @@
                   "success": false,
                   "error": {
                     "messageKey": "invalid_request",
-                    "message": "The request is not valid.",
+                    "message": "The request is invalid.",
                     "invalidParams": {
                       "limit": {
                         "key": "unknown",
-                        "message": "There is no such field in this call."
+                        "message": "Unknown parameter."
                       }
                     }
                   }
@@ -307,7 +307,7 @@
             }
           },
           "401": {
-            "description": "המפתח חסר, שגוי או נמחק.",
+            "description": "מפתח ה־API חסר או לא תקין.",
             "content": {
               "application/json": {
                 "schema": {
@@ -317,14 +317,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "unauthorized",
-                    "message": "The key is missing, wrong or deleted."
+                    "message": "The API key is missing or invalid."
                   }
                 }
               }
             }
           },
           "402": {
-            "description": "סביבת העבודה מוגבלת בגלל תשלום.",
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
             "content": {
               "application/json": {
                 "schema": {
@@ -334,14 +334,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_held",
-                    "message": "The workspace is restricted because of a payment."
+                    "message": "The workspace is restricted due to a billing issue."
                   }
                 }
               }
             }
           },
           "403": {
-            "description": "סביבת העבודה בתהליך מחיקה.",
+            "description": "סביבת העבודה מיועדת למחיקה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -351,14 +351,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_closed",
-                    "message": "The workspace is being deleted."
+                    "message": "The workspace is scheduled for deletion."
                   }
                 }
               }
             }
           },
           "429": {
-            "description": "יותר מדי קריאות בדקה. Retry-After אומר כמה שניות לחכות.",
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
             "content": {
               "application/json": {
                 "schema": {
@@ -368,14 +368,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "rate_limit_exceeded",
-                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
             }
           },
           "500": {
-            "description": "תקלה ב־HeyBase.",
+            "description": "אירעה שגיאה בלתי צפויה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -385,14 +385,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "internal_error",
-                    "message": "A fault in HeyBase."
+                    "message": "An unexpected error occurred."
                   }
                 }
               }
             }
           },
           "503": {
-            "description": "אי אפשר לענות עכשיו. Retry-After אומר כמה שניות לחכות.",
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
             "content": {
               "application/json": {
                 "schema": {
@@ -402,7 +402,7 @@
                   "success": false,
                   "error": {
                     "messageKey": "unavailable",
-                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
@@ -468,7 +468,7 @@
             }
           },
           "400": {
-            "description": "הבקשה לא תקינה.",
+            "description": "הבקשה אינה תקינה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -478,11 +478,11 @@
                   "success": false,
                   "error": {
                     "messageKey": "invalid_request",
-                    "message": "The request is not valid.",
+                    "message": "The request is invalid.",
                     "invalidParams": {
                       "limit": {
                         "key": "unknown",
-                        "message": "There is no such field in this call."
+                        "message": "Unknown parameter."
                       }
                     }
                   }
@@ -491,7 +491,7 @@
             }
           },
           "401": {
-            "description": "המפתח חסר, שגוי או נמחק.",
+            "description": "מפתח ה־API חסר או לא תקין.",
             "content": {
               "application/json": {
                 "schema": {
@@ -501,14 +501,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "unauthorized",
-                    "message": "The key is missing, wrong or deleted."
+                    "message": "The API key is missing or invalid."
                   }
                 }
               }
             }
           },
           "402": {
-            "description": "סביבת העבודה מוגבלת בגלל תשלום.",
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
             "content": {
               "application/json": {
                 "schema": {
@@ -518,14 +518,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_held",
-                    "message": "The workspace is restricted because of a payment."
+                    "message": "The workspace is restricted due to a billing issue."
                   }
                 }
               }
             }
           },
           "403": {
-            "description": "סביבת העבודה בתהליך מחיקה.",
+            "description": "סביבת העבודה מיועדת למחיקה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -535,14 +535,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_closed",
-                    "message": "The workspace is being deleted."
+                    "message": "The workspace is scheduled for deletion."
                   }
                 }
               }
             }
           },
           "404": {
-            "description": "אין משתמש כזה בסביבת העבודה.",
+            "description": "המשתמש לא נמצא.",
             "content": {
               "application/json": {
                 "schema": {
@@ -552,14 +552,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "not_found",
-                    "message": "There is no such thing in the workspace, or no such address."
+                    "message": "The requested resource was not found."
                   }
                 }
               }
             }
           },
           "429": {
-            "description": "יותר מדי קריאות בדקה. Retry-After אומר כמה שניות לחכות.",
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
             "content": {
               "application/json": {
                 "schema": {
@@ -569,14 +569,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "rate_limit_exceeded",
-                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
             }
           },
           "500": {
-            "description": "תקלה ב־HeyBase.",
+            "description": "אירעה שגיאה בלתי צפויה.",
             "content": {
               "application/json": {
                 "schema": {
@@ -586,14 +586,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "internal_error",
-                    "message": "A fault in HeyBase."
+                    "message": "An unexpected error occurred."
                   }
                 }
               }
             }
           },
           "503": {
-            "description": "אי אפשר לענות עכשיו. Retry-After אומר כמה שניות לחכות.",
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
             "content": {
               "application/json": {
                 "schema": {
@@ -603,7 +603,2454 @@
                   "success": false,
                   "error": {
                     "messageKey": "unavailable",
-                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/search": {
+      "post": {
+        "operationId": "searchContacts",
+        "summary": "חיפוש אנשי קשר",
+        "description": "מחזיר אנשי קשר, עם אפשרות לחיפוש, סינון, מיון ועימוד.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "requestBody": {
+          "description": "כל הפרמטרים אופציונליים.",
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "search": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "חיפוש חופשי לפי שם, מספר טלפון וכתובת אימייל. ראו [חיפוש](/he/api/search).",
+                    "maxLength": 200
+                  },
+                  "filter": {
+                    "$ref": "#/components/schemas/ContactFilter",
+                    "description": "ביטוי סינון. ראו [סינון](/he/api/filtering)."
+                  },
+                  "sort": {
+                    "type": "array",
+                    "description": "סדר התוצאות. ברירת המחדל היא מהחדש לישן. ראו [מיון](/he/api/sorting).",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "field": {
+                          "type": "string",
+                          "description": "השדה למיון.",
+                          "maxLength": 80
+                        },
+                        "direction": {
+                          "type": "string",
+                          "description": "כיוון המיון: `asc` לסדר עולה, `desc` לסדר יורד.",
+                          "enum": [
+                            "asc",
+                            "desc"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "field",
+                        "direction"
+                      ],
+                      "additionalProperties": false,
+                      "description": "מפתח מיון."
+                    },
+                    "maxItems": 3
+                  },
+                  "pagination": {
+                    "type": "object",
+                    "properties": {
+                      "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "מספר התוצאות בעמוד, עד 100. ברירת המחדל היא 25."
+                      },
+                      "cursor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "הערך של `nextCursor` מהתשובה הקודמת.",
+                        "maxLength": 10000
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "גודל העמוד ומיקומו. ראו [עימוד](/he/api/pagination)."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "filter": {
+                  "and": [
+                    {
+                      "field": "labels",
+                      "operator": "has_any_of",
+                      "value": [
+                        "0199a1c0-6666-7000-8000-000000000006"
+                      ]
+                    },
+                    {
+                      "field": "fields.renewal_date",
+                      "operator": "before",
+                      "value": "2027-04-01"
+                    }
+                  ]
+                },
+                "sort": [
+                  {
+                    "field": "createdAt",
+                    "direction": "desc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 25
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    },
+                    "data": {
+                      "type": "array",
+                      "description": "רשימת אנשי הקשר.",
+                      "items": {
+                        "$ref": "#/components/schemas/ContactSummary"
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "description": "פרטי העימוד. ראו [עימוד](/he/api/pagination).",
+                      "properties": {
+                        "limit": {
+                          "type": "integer",
+                          "description": "מספר התוצאות בעמוד."
+                        },
+                        "nextCursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "הסמן של העמוד הבא, או `null` בעמוד האחרון."
+                        }
+                      },
+                      "required": [
+                        "limit",
+                        "nextCursor"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "pagination"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "0199a1c0-5555-7000-8000-000000000005",
+                      "firstName": "דנה",
+                      "lastName": "לוי",
+                      "phoneNumber": "+972527654321",
+                      "email": "dana@example.com",
+                      "createdAt": "2026-11-02T07:30:11.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "limit": 25,
+                    "nextCursor": null
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה. גוף הבקשה אינו JSON תקין. גוף הבקשה חורג מ־1MB. גוף הבקשה לא התקבל בזמן. הסמן אינו תקין, או שהתקבל מבקשה עם מיון אחר.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "cursor_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "cursor_invalid",
+                        "message": "The cursor is invalid for this request."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "שדה או תווית בבקשה לא נמצאו.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/{contactId}": {
+      "get": {
+        "operationId": "getContact",
+        "summary": "שליפת איש קשר",
+        "description": "מחזיר איש קשר אחד לפי מזהה, כולל השדות המותאמים והתוויות.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "המזהה הייחודי של איש הקשר.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "דנה",
+                    "lastName": "לוי",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "לקוחה"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "איש הקשר לא נמצא.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateContact",
+        "summary": "עדכון איש קשר",
+        "description": "מעדכן איש קשר לפי מזהה.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "המזהה הייחודי של איש הקשר.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "requestBody": {
+          "description": "פרמטרים שלא נשלחו אינם משתנים. ניתן להוסיף `phoneNumber` ו־`email` חסרים, אך לא לשנות ערכים קיימים.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שם פרטי.",
+                    "maxLength": 80
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שם משפחה.",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "מספר טלפון בפורמט בינלאומי. ניתן להוסיף לאיש קשר שאין לו מספר, אך לא לשנות או למחוק מספר קיים.",
+                    "maxLength": 64
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "כתובת אימייל. ניתן להוסיף לאיש קשר שאין לו כתובת, אך לא לשנות או למחוק כתובת קיימת.",
+                    "maxLength": 160
+                  },
+                  "fields": {
+                    "type": "array",
+                    "description": "ערכים לשדות מותאמים. שדות שלא נשלחו אינם משתנים.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "שם השדה ב־API.",
+                          "maxLength": 63
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "maxItems": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "ערך לפי סוג השדה: טקסט, מספר, בוליאני, תאריך (`YYYY-MM-DD`), תאריך ושעה בפורמט ISO 8601 עם היסט מ־UTC, שם אפשרות, או רשימת שמות של אפשרויות בשדה בחירה מרובה. `null` או מחרוזת ריקה מוחקים את הערך."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "description": "שדה וערכו."
+                    },
+                    "maxItems": 200
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "firstName": "דנה",
+                "fields": [
+                  {
+                    "name": "renewal_date",
+                    "value": "2027-03-01"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "דנה",
+                    "lastName": "לוי",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "לקוחה"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה. גוף הבקשה אינו JSON תקין. גוף הבקשה חורג מ־1MB. גוף הבקשה לא התקבל בזמן. מספר הטלפון אינו תקין. למספר הטלפון חסרה קידומת מדינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "phone_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_invalid",
+                        "message": "The phone number is invalid."
+                      }
+                    }
+                  },
+                  "phone_ambiguous": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_ambiguous",
+                        "message": "The phone number has no country code. Use international format, such as +972527654321."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "איש הקשר או שדה בבקשה לא נמצאו.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "מספר הטלפון או כתובת האימייל שייכים לאיש קשר אחר. שני המזהים מוחזרים ב־`contactIds`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "contacts_differ",
+                    "message": "The phone number and the email address belong to two different contacts.",
+                    "contactIds": [
+                      "0199a1c0-5555-7000-8000-000000000005",
+                      "0199a1c0-5555-7000-8000-000000000025"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteContact",
+        "summary": "מחיקת איש קשר",
+        "description": "מוחק לצמיתות איש קשר, כולל השיחות והקבצים שלו.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "המזהה הייחודי של איש הקשר.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "איש הקשר לא נמצא.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts": {
+      "post": {
+        "operationId": "createContact",
+        "summary": "יצירת איש קשר",
+        "description": "יוצר איש קשר עם מספר טלפון, כתובת אימייל או שניהם.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "requestBody": {
+          "description": "חובה לשלוח `phoneNumber` או `email`.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שם פרטי.",
+                    "maxLength": 80
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שם משפחה.",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "מספר טלפון בפורמט בינלאומי, כולל `+` וקידומת מדינה. חובה אם לא נשלח `email`.",
+                    "maxLength": 64
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "כתובת אימייל. חובה אם לא נשלח `phoneNumber`.",
+                    "maxLength": 160
+                  },
+                  "fields": {
+                    "type": "array",
+                    "description": "ערכים לשדות מותאמים. שדות שלא נשלחו אינם משתנים.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "שם השדה ב־API.",
+                          "maxLength": 63
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "maxItems": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "ערך לפי סוג השדה: טקסט, מספר, בוליאני, תאריך (`YYYY-MM-DD`), תאריך ושעה בפורמט ISO 8601 עם היסט מ־UTC, שם אפשרות, או רשימת שמות של אפשרויות בשדה בחירה מרובה. `null` או מחרוזת ריקה מוחקים את הערך."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "description": "שדה וערכו."
+                    },
+                    "maxItems": 200
+                  },
+                  "labels": {
+                    "type": "array",
+                    "description": "תוויות להוספה לאיש הקשר. תוויות קיימות אינן מוסרות.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "המזהה הייחודי של התווית."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false,
+                      "description": "תווית."
+                    },
+                    "maxItems": 50
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "firstName": "דנה",
+                "lastName": "לוי",
+                "phoneNumber": "+972527654321",
+                "email": "dana@example.com",
+                "fields": [
+                  {
+                    "name": "crm_id",
+                    "value": "C-2291"
+                  },
+                  {
+                    "name": "renewal_date",
+                    "value": "2027-03-01"
+                  }
+                ],
+                "labels": [
+                  {
+                    "id": "0199a1c0-6666-7000-8000-000000000006"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "דנה",
+                    "lastName": "לוי",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "לקוחה"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה. גוף הבקשה אינו JSON תקין. גוף הבקשה חורג מ־1MB. גוף הבקשה לא התקבל בזמן. מספר הטלפון אינו תקין. למספר הטלפון חסרה קידומת מדינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "phone_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_invalid",
+                        "message": "The phone number is invalid."
+                      }
+                    }
+                  },
+                  "phone_ambiguous": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_ambiguous",
+                        "message": "The phone number has no country code. Use international format, such as +972527654321."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "שדה או תווית בבקשה לא נמצאו.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "כבר קיים איש קשר עם מספר הטלפון או כתובת האימייל. המזהה שלו מוחזר ב־`contactIds`. מספר הטלפון וכתובת האימייל שייכים לשני אנשי קשר שונים. שני המזהים מוחזרים ב־`contactIds`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "contact_exists": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "contact_exists",
+                        "message": "A contact with this phone number or email address already exists.",
+                        "contactIds": [
+                          "0199a1c0-5555-7000-8000-000000000005"
+                        ]
+                      }
+                    }
+                  },
+                  "contacts_differ": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "contacts_differ",
+                        "message": "The phone number and the email address belong to two different contacts.",
+                        "contactIds": [
+                          "0199a1c0-5555-7000-8000-000000000005",
+                          "0199a1c0-5555-7000-8000-000000000025"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/upsert": {
+      "post": {
+        "operationId": "upsertContact",
+        "summary": "יצירה או עדכון של איש קשר",
+        "description": "מעדכן איש קשר לפי מספר הטלפון או כתובת האימייל, או יוצר איש קשר חדש אם אינו קיים.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "requestBody": {
+          "description": "חובה לשלוח `phoneNumber` או `email`. פרמטרים שלא נשלחו אינם משתנים.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שם פרטי.",
+                    "maxLength": 80
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "שם משפחה.",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "מספר טלפון בפורמט בינלאומי, כולל `+` וקידומת מדינה. חובה אם לא נשלח `email`.",
+                    "maxLength": 64
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "כתובת אימייל. חובה אם לא נשלח `phoneNumber`.",
+                    "maxLength": 160
+                  },
+                  "fields": {
+                    "type": "array",
+                    "description": "ערכים לשדות מותאמים. שדות שלא נשלחו אינם משתנים.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "שם השדה ב־API.",
+                          "maxLength": 63
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "maxItems": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "ערך לפי סוג השדה: טקסט, מספר, בוליאני, תאריך (`YYYY-MM-DD`), תאריך ושעה בפורמט ISO 8601 עם היסט מ־UTC, שם אפשרות, או רשימת שמות של אפשרויות בשדה בחירה מרובה. `null` או מחרוזת ריקה מוחקים את הערך."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "description": "שדה וערכו."
+                    },
+                    "maxItems": 200
+                  },
+                  "labels": {
+                    "type": "array",
+                    "description": "תוויות להוספה לאיש הקשר. תוויות קיימות אינן מוסרות.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "המזהה הייחודי של התווית."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false,
+                      "description": "תווית."
+                    },
+                    "maxItems": 50
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "firstName": "דנה",
+                "lastName": "לוי",
+                "phoneNumber": "+972527654321",
+                "email": "dana@example.com",
+                "fields": [
+                  {
+                    "name": "crm_id",
+                    "value": "C-2291"
+                  },
+                  {
+                    "name": "renewal_date",
+                    "value": "2027-03-01"
+                  }
+                ],
+                "labels": [
+                  {
+                    "id": "0199a1c0-6666-7000-8000-000000000006"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "דנה",
+                    "lastName": "לוי",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "לקוחה"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה. גוף הבקשה אינו JSON תקין. גוף הבקשה חורג מ־1MB. גוף הבקשה לא התקבל בזמן. מספר הטלפון אינו תקין. למספר הטלפון חסרה קידומת מדינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "phone_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_invalid",
+                        "message": "The phone number is invalid."
+                      }
+                    }
+                  },
+                  "phone_ambiguous": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_ambiguous",
+                        "message": "The phone number has no country code. Use international format, such as +972527654321."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "שדה או תווית בבקשה לא נמצאו.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "מספר הטלפון וכתובת האימייל שייכים לשני אנשי קשר שונים. שני המזהים מוחזרים ב־`contactIds`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "contacts_differ",
+                    "message": "The phone number and the email address belong to two different contacts.",
+                    "contactIds": [
+                      "0199a1c0-5555-7000-8000-000000000005",
+                      "0199a1c0-5555-7000-8000-000000000025"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/{contactId}/subscribe": {
+      "post": {
+        "operationId": "subscribeContact",
+        "summary": "רישום איש קשר לדיוור",
+        "description": "רושם איש קשר לקבלת קמפיינים ומסעות.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "המזהה הייחודי של איש הקשר.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "דנה",
+                    "lastName": "לוי",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "לקוחה"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "איש הקשר לא נמצא.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/{contactId}/unsubscribe": {
+      "post": {
+        "operationId": "unsubscribeContact",
+        "summary": "הסרת איש קשר מדיוור",
+        "description": "מסיר איש קשר מקבלת קמפיינים ומסעות.",
+        "tags": [
+          "אנשי קשר"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "המזהה הייחודי של איש הקשר.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "הבקשה הצליחה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "האם הבקשה הצליחה."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "דנה",
+                    "lastName": "לוי",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": false,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "לקוחה"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "הבקשה אינה תקינה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "מפתח ה־API חסר או לא תקין.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "סביבת העבודה מוגבלת בשל בעיית תשלום.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "סביבת העבודה מיועדת למחיקה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "איש הקשר לא נמצא.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "חריגה ממגבלת הבקשות. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "אירעה שגיאה בלתי צפויה.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "השירות אינו זמין זמנית. ניתן לנסות שוב לאחר מספר השניות שבכותרת Retry-After.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
@@ -734,28 +3181,304 @@
           "status"
         ]
       },
+      "ContactFilter": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "description": "השדה לסינון. שדה מותאם נכתב `fields.<name>`.",
+                "maxLength": 80
+              },
+              "operator": {
+                "type": "string",
+                "description": "אופרטור השוואה.",
+                "maxLength": 40
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "maxItems": 100
+                  }
+                ],
+                "description": "ערך להשוואה. אין לשלוח באופרטורים שאינם מקבלים ערך."
+              }
+            },
+            "required": [
+              "field",
+              "operator"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "and": {
+                "type": "array",
+                "description": "כל התנאים חייבים להתקיים.",
+                "items": {
+                  "$ref": "#/components/schemas/ContactFilter",
+                  "description": "ביטוי סינון. ראו [סינון](/he/api/filtering)."
+                },
+                "minItems": 1,
+                "maxItems": 32
+              }
+            },
+            "required": [
+              "and"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "or": {
+                "type": "array",
+                "description": "לפחות תנאי אחד חייב להתקיים.",
+                "items": {
+                  "$ref": "#/components/schemas/ContactFilter",
+                  "description": "ביטוי סינון. ראו [סינון](/he/api/filtering)."
+                },
+                "minItems": 1,
+                "maxItems": 32
+              }
+            },
+            "required": [
+              "or"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "not": {
+                "$ref": "#/components/schemas/ContactFilter",
+                "description": "התנאי חייב שלא להתקיים."
+              }
+            },
+            "required": [
+              "not"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ContactSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "המזהה הייחודי של איש הקשר.",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "שם פרטי, או `null` אם לא הוגדר."
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "שם משפחה, או `null` אם לא הוגדר."
+          },
+          "phoneNumber": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "מספר טלפון בפורמט E.164, או `null` אם לא הוגדר."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "כתובת אימייל, או `null` אם לא הוגדרה."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "מועד היצירה, לפי UTC."
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "phoneNumber",
+          "email",
+          "createdAt"
+        ]
+      },
+      "Contact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "המזהה הייחודי של איש הקשר.",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "שם פרטי, או `null` אם לא הוגדר."
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "שם משפחה, או `null` אם לא הוגדר."
+          },
+          "phoneNumber": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "מספר טלפון בפורמט E.164, או `null` אם לא הוגדר."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "כתובת אימייל, או `null` אם לא הוגדרה."
+          },
+          "isSubscribed": {
+            "type": "boolean",
+            "description": "האם איש הקשר רשום לקבלת קמפיינים ומסעות."
+          },
+          "fields": {
+            "type": "array",
+            "description": "שדות מותאמים שיש להם ערך.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "שם השדה ב־API."
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "description": "ערך השדה: בוליאני בשדה כן/לא, רשימה בשדה בחירה מרובה, וטקסט בכל סוג אחר, כולל מספר."
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            }
+          },
+          "labels": {
+            "type": "array",
+            "description": "התוויות של איש הקשר.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "המזהה הייחודי של התווית.",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "שם התווית."
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "מועד היצירה, לפי UTC."
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "phoneNumber",
+          "email",
+          "isSubscribed",
+          "fields",
+          "labels",
+          "createdAt"
+        ]
+      },
       "Error": {
         "type": "object",
         "properties": {
           "success": {
             "type": "boolean",
-            "description": "‏false כשהקריאה נדחתה."
+            "description": "תמיד `false` בבקשה שנכשלה."
           },
           "error": {
             "type": "object",
             "properties": {
               "messageKey": {
                 "type": "string",
-                "description": "המילה של השגיאה. היא לא משתנה, ולפיה כותבים קוד."
+                "description": "קוד שגיאה קבוע, לשימוש בקוד."
               },
               "message": {
                 "type": "string",
-                "description": "משפט שמסביר מה קרה."
+                "description": "הסבר לקריאה אנושית. הניסוח עשוי להשתנות."
               },
               "invalidParams": {
                 "type": "object",
-                "description": "השדות שנדחו, כשהבקשה לא תקינה.",
+                "description": "השדות הלא תקינים והסיבה לכל אחד.",
                 "additionalProperties": true
+              },
+              "contactIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "המזהים של אנשי הקשר הקיימים שהבקשה מתנגשת איתם."
               }
             },
             "required": [

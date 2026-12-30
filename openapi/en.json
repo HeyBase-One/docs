@@ -101,7 +101,7 @@
             }
           },
           "400": {
-            "description": "The request is not valid.",
+            "description": "The request is invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -111,11 +111,11 @@
                   "success": false,
                   "error": {
                     "messageKey": "invalid_request",
-                    "message": "The request is not valid.",
+                    "message": "The request is invalid.",
                     "invalidParams": {
                       "limit": {
                         "key": "unknown",
-                        "message": "There is no such field in this call."
+                        "message": "Unknown parameter."
                       }
                     }
                   }
@@ -124,7 +124,7 @@
             }
           },
           "401": {
-            "description": "The key is missing, wrong or deleted.",
+            "description": "The API key is missing or invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -134,14 +134,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "unauthorized",
-                    "message": "The key is missing, wrong or deleted."
+                    "message": "The API key is missing or invalid."
                   }
                 }
               }
             }
           },
           "402": {
-            "description": "The workspace is restricted because of a payment.",
+            "description": "The workspace is restricted due to a billing issue.",
             "content": {
               "application/json": {
                 "schema": {
@@ -151,14 +151,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_held",
-                    "message": "The workspace is restricted because of a payment."
+                    "message": "The workspace is restricted due to a billing issue."
                   }
                 }
               }
             }
           },
           "403": {
-            "description": "The workspace is being deleted.",
+            "description": "The workspace is scheduled for deletion.",
             "content": {
               "application/json": {
                 "schema": {
@@ -168,14 +168,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_closed",
-                    "message": "The workspace is being deleted."
+                    "message": "The workspace is scheduled for deletion."
                   }
                 }
               }
             }
           },
           "429": {
-            "description": "Too many calls in a minute. Retry-After says how many seconds to wait.",
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
@@ -185,14 +185,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "rate_limit_exceeded",
-                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
             }
           },
           "500": {
-            "description": "A fault in HeyBase.",
+            "description": "An unexpected error occurred.",
             "content": {
               "application/json": {
                 "schema": {
@@ -202,14 +202,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "internal_error",
-                    "message": "A fault in HeyBase."
+                    "message": "An unexpected error occurred."
                   }
                 }
               }
             }
           },
           "503": {
-            "description": "There is no answer right now. Retry-After says how many seconds to wait.",
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
@@ -219,7 +219,7 @@
                   "success": false,
                   "error": {
                     "messageKey": "unavailable",
-                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
@@ -284,7 +284,7 @@
             }
           },
           "400": {
-            "description": "The request is not valid.",
+            "description": "The request is invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -294,11 +294,11 @@
                   "success": false,
                   "error": {
                     "messageKey": "invalid_request",
-                    "message": "The request is not valid.",
+                    "message": "The request is invalid.",
                     "invalidParams": {
                       "limit": {
                         "key": "unknown",
-                        "message": "There is no such field in this call."
+                        "message": "Unknown parameter."
                       }
                     }
                   }
@@ -307,7 +307,7 @@
             }
           },
           "401": {
-            "description": "The key is missing, wrong or deleted.",
+            "description": "The API key is missing or invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -317,14 +317,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "unauthorized",
-                    "message": "The key is missing, wrong or deleted."
+                    "message": "The API key is missing or invalid."
                   }
                 }
               }
             }
           },
           "402": {
-            "description": "The workspace is restricted because of a payment.",
+            "description": "The workspace is restricted due to a billing issue.",
             "content": {
               "application/json": {
                 "schema": {
@@ -334,14 +334,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_held",
-                    "message": "The workspace is restricted because of a payment."
+                    "message": "The workspace is restricted due to a billing issue."
                   }
                 }
               }
             }
           },
           "403": {
-            "description": "The workspace is being deleted.",
+            "description": "The workspace is scheduled for deletion.",
             "content": {
               "application/json": {
                 "schema": {
@@ -351,14 +351,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_closed",
-                    "message": "The workspace is being deleted."
+                    "message": "The workspace is scheduled for deletion."
                   }
                 }
               }
             }
           },
           "429": {
-            "description": "Too many calls in a minute. Retry-After says how many seconds to wait.",
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
@@ -368,14 +368,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "rate_limit_exceeded",
-                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
             }
           },
           "500": {
-            "description": "A fault in HeyBase.",
+            "description": "An unexpected error occurred.",
             "content": {
               "application/json": {
                 "schema": {
@@ -385,14 +385,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "internal_error",
-                    "message": "A fault in HeyBase."
+                    "message": "An unexpected error occurred."
                   }
                 }
               }
             }
           },
           "503": {
-            "description": "There is no answer right now. Retry-After says how many seconds to wait.",
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
@@ -402,7 +402,7 @@
                   "success": false,
                   "error": {
                     "messageKey": "unavailable",
-                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
@@ -468,7 +468,7 @@
             }
           },
           "400": {
-            "description": "The request is not valid.",
+            "description": "The request is invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -478,11 +478,11 @@
                   "success": false,
                   "error": {
                     "messageKey": "invalid_request",
-                    "message": "The request is not valid.",
+                    "message": "The request is invalid.",
                     "invalidParams": {
                       "limit": {
                         "key": "unknown",
-                        "message": "There is no such field in this call."
+                        "message": "Unknown parameter."
                       }
                     }
                   }
@@ -491,7 +491,7 @@
             }
           },
           "401": {
-            "description": "The key is missing, wrong or deleted.",
+            "description": "The API key is missing or invalid.",
             "content": {
               "application/json": {
                 "schema": {
@@ -501,14 +501,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "unauthorized",
-                    "message": "The key is missing, wrong or deleted."
+                    "message": "The API key is missing or invalid."
                   }
                 }
               }
             }
           },
           "402": {
-            "description": "The workspace is restricted because of a payment.",
+            "description": "The workspace is restricted due to a billing issue.",
             "content": {
               "application/json": {
                 "schema": {
@@ -518,14 +518,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_held",
-                    "message": "The workspace is restricted because of a payment."
+                    "message": "The workspace is restricted due to a billing issue."
                   }
                 }
               }
             }
           },
           "403": {
-            "description": "The workspace is being deleted.",
+            "description": "The workspace is scheduled for deletion.",
             "content": {
               "application/json": {
                 "schema": {
@@ -535,14 +535,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "workspace_closed",
-                    "message": "The workspace is being deleted."
+                    "message": "The workspace is scheduled for deletion."
                   }
                 }
               }
             }
           },
           "404": {
-            "description": "There is no such user in the workspace.",
+            "description": "The user was not found.",
             "content": {
               "application/json": {
                 "schema": {
@@ -552,14 +552,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "not_found",
-                    "message": "There is no such thing in the workspace, or no such address."
+                    "message": "The requested resource was not found."
                   }
                 }
               }
             }
           },
           "429": {
-            "description": "Too many calls in a minute. Retry-After says how many seconds to wait.",
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
@@ -569,14 +569,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "rate_limit_exceeded",
-                    "message": "Too many calls. Wait as many seconds as Retry-After says."
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
             }
           },
           "500": {
-            "description": "A fault in HeyBase.",
+            "description": "An unexpected error occurred.",
             "content": {
               "application/json": {
                 "schema": {
@@ -586,14 +586,14 @@
                   "success": false,
                   "error": {
                     "messageKey": "internal_error",
-                    "message": "A fault in HeyBase."
+                    "message": "An unexpected error occurred."
                   }
                 }
               }
             }
           },
           "503": {
-            "description": "There is no answer right now. Retry-After says how many seconds to wait.",
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
             "content": {
               "application/json": {
                 "schema": {
@@ -603,7 +603,2454 @@
                   "success": false,
                   "error": {
                     "messageKey": "unavailable",
-                    "message": "There is no answer right now. Wait as many seconds as Retry-After says."
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/search": {
+      "post": {
+        "operationId": "searchContacts",
+        "summary": "Search contacts",
+        "description": "Returns contacts, with optional search, filtering, sorting and pagination.",
+        "tags": [
+          "Contacts"
+        ],
+        "requestBody": {
+          "description": "All parameters are optional.",
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "search": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Free-text search by name, phone number and email address. See [Search](/en/api/search).",
+                    "maxLength": 200
+                  },
+                  "filter": {
+                    "$ref": "#/components/schemas/ContactFilter",
+                    "description": "Filter expression. See [Filtering](/en/api/filtering)."
+                  },
+                  "sort": {
+                    "type": "array",
+                    "description": "Order of the results. Defaults to newest first. See [Sorting](/en/api/sorting).",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "field": {
+                          "type": "string",
+                          "description": "Field to sort by.",
+                          "maxLength": 80
+                        },
+                        "direction": {
+                          "type": "string",
+                          "description": "Sort direction: `asc` for ascending, `desc` for descending.",
+                          "enum": [
+                            "asc",
+                            "desc"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "field",
+                        "direction"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Sort key."
+                    },
+                    "maxItems": 3
+                  },
+                  "pagination": {
+                    "type": "object",
+                    "properties": {
+                      "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100,
+                        "description": "Number of results per page, up to 100. Defaults to 25."
+                      },
+                      "cursor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "Value of `nextCursor` from the previous response.",
+                        "maxLength": 10000
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Page size and position. See [Pagination](/en/api/pagination)."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "filter": {
+                  "and": [
+                    {
+                      "field": "labels",
+                      "operator": "has_any_of",
+                      "value": [
+                        "0199a1c0-6666-7000-8000-000000000006"
+                      ]
+                    },
+                    {
+                      "field": "fields.renewal_date",
+                      "operator": "before",
+                      "value": "2027-04-01"
+                    }
+                  ]
+                },
+                "sort": [
+                  {
+                    "field": "createdAt",
+                    "direction": "desc"
+                  }
+                ],
+                "pagination": {
+                  "limit": 25
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    },
+                    "data": {
+                      "type": "array",
+                      "description": "List of contacts.",
+                      "items": {
+                        "$ref": "#/components/schemas/ContactSummary"
+                      }
+                    },
+                    "pagination": {
+                      "type": "object",
+                      "description": "Pagination details. See [Pagination](/en/api/pagination).",
+                      "properties": {
+                        "limit": {
+                          "type": "integer",
+                          "description": "Number of results per page."
+                        },
+                        "nextCursor": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Cursor of the next page, or `null` on the last page."
+                        }
+                      },
+                      "required": [
+                        "limit",
+                        "nextCursor"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data",
+                    "pagination"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": [
+                    {
+                      "id": "0199a1c0-5555-7000-8000-000000000005",
+                      "firstName": "Dana",
+                      "lastName": "Levi",
+                      "phoneNumber": "+972527654321",
+                      "email": "dana@example.com",
+                      "createdAt": "2026-11-02T07:30:11.000Z"
+                    }
+                  ],
+                  "pagination": {
+                    "limit": 25,
+                    "nextCursor": null
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. The request body is not valid JSON. The request body exceeds 1 MB. The request body was not received in time. The cursor is invalid or was returned for a request with a different sort order.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "cursor_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "cursor_invalid",
+                        "message": "The cursor is invalid for this request."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A field or label in the request was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/{contactId}": {
+      "get": {
+        "operationId": "getContact",
+        "summary": "Get contact",
+        "description": "Returns a single contact by ID, including its custom fields and labels.",
+        "tags": [
+          "Contacts"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "Unique identifier of the contact.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "Dana",
+                    "lastName": "Levi",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "Customer"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The contact was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateContact",
+        "summary": "Update contact",
+        "description": "Updates a contact by ID.",
+        "tags": [
+          "Contacts"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "Unique identifier of the contact.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "requestBody": {
+          "description": "Parameters that are not sent remain unchanged. A missing `phoneNumber` or `email` can be added, but an existing one cannot be changed.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "First name.",
+                    "maxLength": 80
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Last name.",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Phone number in international format. Can be added if the contact has none. An existing number cannot be changed or removed.",
+                    "maxLength": 64
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Email address. Can be added if the contact has none. An existing address cannot be changed or removed.",
+                    "maxLength": 160
+                  },
+                  "fields": {
+                    "type": "array",
+                    "description": "Custom field values. Fields that are not sent remain unchanged.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "API name of the field.",
+                          "maxLength": 63
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "maxItems": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Value, according to the field type: a string, a number, a boolean, a date (`YYYY-MM-DD`), an ISO 8601 date and time with a UTC offset, an option name, or a list of option names for multi-select fields. `null` or an empty string clears the value."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Field and its value."
+                    },
+                    "maxItems": 200
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "firstName": "Dana",
+                "fields": [
+                  {
+                    "name": "renewal_date",
+                    "value": "2027-03-01"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "Dana",
+                    "lastName": "Levi",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "Customer"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. The request body is not valid JSON. The request body exceeds 1 MB. The request body was not received in time. The phone number is invalid. The phone number has no country code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "phone_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_invalid",
+                        "message": "The phone number is invalid."
+                      }
+                    }
+                  },
+                  "phone_ambiguous": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_ambiguous",
+                        "message": "The phone number has no country code. Use international format, such as +972527654321."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The contact or a field in the request was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The phone number or the email address belongs to another contact. `contactIds` contains both IDs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "contacts_differ",
+                    "message": "The phone number and the email address belong to two different contacts.",
+                    "contactIds": [
+                      "0199a1c0-5555-7000-8000-000000000005",
+                      "0199a1c0-5555-7000-8000-000000000025"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteContact",
+        "summary": "Delete contact",
+        "description": "Permanently deletes a contact, including its conversations and files.",
+        "tags": [
+          "Contacts"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "Unique identifier of the contact.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    }
+                  },
+                  "required": [
+                    "success"
+                  ]
+                },
+                "example": {
+                  "success": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The contact was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts": {
+      "post": {
+        "operationId": "createContact",
+        "summary": "Create contact",
+        "description": "Creates a contact with a phone number, an email address, or both.",
+        "tags": [
+          "Contacts"
+        ],
+        "requestBody": {
+          "description": "Either `phoneNumber` or `email` is required.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "First name.",
+                    "maxLength": 80
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Last name.",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Phone number in international format, including `+` and the country code. Required if `email` is not sent.",
+                    "maxLength": 64
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Email address. Required if `phoneNumber` is not sent.",
+                    "maxLength": 160
+                  },
+                  "fields": {
+                    "type": "array",
+                    "description": "Custom field values. Fields that are not sent remain unchanged.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "API name of the field.",
+                          "maxLength": 63
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "maxItems": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Value, according to the field type: a string, a number, a boolean, a date (`YYYY-MM-DD`), an ISO 8601 date and time with a UTC offset, an option name, or a list of option names for multi-select fields. `null` or an empty string clears the value."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Field and its value."
+                    },
+                    "maxItems": 200
+                  },
+                  "labels": {
+                    "type": "array",
+                    "description": "Labels to add to the contact. Existing labels are not removed.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "Unique identifier of the label."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Label."
+                    },
+                    "maxItems": 50
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "firstName": "Dana",
+                "lastName": "Levi",
+                "phoneNumber": "+972527654321",
+                "email": "dana@example.com",
+                "fields": [
+                  {
+                    "name": "crm_id",
+                    "value": "C-2291"
+                  },
+                  {
+                    "name": "renewal_date",
+                    "value": "2027-03-01"
+                  }
+                ],
+                "labels": [
+                  {
+                    "id": "0199a1c0-6666-7000-8000-000000000006"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "Dana",
+                    "lastName": "Levi",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "Customer"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. The request body is not valid JSON. The request body exceeds 1 MB. The request body was not received in time. The phone number is invalid. The phone number has no country code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "phone_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_invalid",
+                        "message": "The phone number is invalid."
+                      }
+                    }
+                  },
+                  "phone_ambiguous": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_ambiguous",
+                        "message": "The phone number has no country code. Use international format, such as +972527654321."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A field or label in the request was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A contact with this phone number or email address already exists. `contactIds` contains its ID. The phone number and the email address belong to two different contacts. `contactIds` contains both IDs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "contact_exists": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "contact_exists",
+                        "message": "A contact with this phone number or email address already exists.",
+                        "contactIds": [
+                          "0199a1c0-5555-7000-8000-000000000005"
+                        ]
+                      }
+                    }
+                  },
+                  "contacts_differ": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "contacts_differ",
+                        "message": "The phone number and the email address belong to two different contacts.",
+                        "contactIds": [
+                          "0199a1c0-5555-7000-8000-000000000005",
+                          "0199a1c0-5555-7000-8000-000000000025"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/upsert": {
+      "post": {
+        "operationId": "upsertContact",
+        "summary": "Create or update contact",
+        "description": "Updates the contact that matches the phone number or email address, or creates a new one if none exists.",
+        "tags": [
+          "Contacts"
+        ],
+        "requestBody": {
+          "description": "Either `phoneNumber` or `email` is required. Parameters that are not sent remain unchanged.",
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "First name.",
+                    "maxLength": 80
+                  },
+                  "lastName": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Last name.",
+                    "maxLength": 80
+                  },
+                  "phoneNumber": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Phone number in international format, including `+` and the country code. Required if `email` is not sent.",
+                    "maxLength": 64
+                  },
+                  "email": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Email address. Required if `phoneNumber` is not sent.",
+                    "maxLength": 160
+                  },
+                  "fields": {
+                    "type": "array",
+                    "description": "Custom field values. Fields that are not sent remain unchanged.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "API name of the field.",
+                          "maxLength": 63
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "array",
+                              "items": {
+                                "oneOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "number"
+                                  }
+                                ]
+                              },
+                              "maxItems": 100
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Value, according to the field type: a string, a number, a boolean, a date (`YYYY-MM-DD`), an ISO 8601 date and time with a UTC offset, an option name, or a list of option names for multi-select fields. `null` or an empty string clears the value."
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Field and its value."
+                    },
+                    "maxItems": 200
+                  },
+                  "labels": {
+                    "type": "array",
+                    "description": "Labels to add to the contact. Existing labels are not removed.",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "description": "Unique identifier of the label."
+                        }
+                      },
+                      "required": [
+                        "id"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Label."
+                    },
+                    "maxItems": 50
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "firstName": "Dana",
+                "lastName": "Levi",
+                "phoneNumber": "+972527654321",
+                "email": "dana@example.com",
+                "fields": [
+                  {
+                    "name": "crm_id",
+                    "value": "C-2291"
+                  },
+                  {
+                    "name": "renewal_date",
+                    "value": "2027-03-01"
+                  }
+                ],
+                "labels": [
+                  {
+                    "id": "0199a1c0-6666-7000-8000-000000000006"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "Dana",
+                    "lastName": "Levi",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "Customer"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. The request body is not valid JSON. The request body exceeds 1 MB. The request body was not received in time. The phone number is invalid. The phone number has no country code.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "examples": {
+                  "invalid_request": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "invalid_request",
+                        "message": "The request is invalid.",
+                        "invalidParams": {
+                          "limit": {
+                            "key": "unknown",
+                            "message": "Unknown parameter."
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "body_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_invalid",
+                        "message": "The request body is not valid JSON."
+                      }
+                    }
+                  },
+                  "body_too_large": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_too_large",
+                        "message": "The request body exceeds 1 MB."
+                      }
+                    }
+                  },
+                  "body_timeout": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "body_timeout",
+                        "message": "The request body was not received in time."
+                      }
+                    }
+                  },
+                  "phone_invalid": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_invalid",
+                        "message": "The phone number is invalid."
+                      }
+                    }
+                  },
+                  "phone_ambiguous": {
+                    "value": {
+                      "success": false,
+                      "error": {
+                        "messageKey": "phone_ambiguous",
+                        "message": "The phone number has no country code. Use international format, such as +972527654321."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "A field or label in the request was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The phone number and the email address belong to two different contacts. `contactIds` contains both IDs.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "contacts_differ",
+                    "message": "The phone number and the email address belong to two different contacts.",
+                    "contactIds": [
+                      "0199a1c0-5555-7000-8000-000000000005",
+                      "0199a1c0-5555-7000-8000-000000000025"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/{contactId}/subscribe": {
+      "post": {
+        "operationId": "subscribeContact",
+        "summary": "Subscribe contact",
+        "description": "Subscribes a contact to campaigns and journeys.",
+        "tags": [
+          "Contacts"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "Unique identifier of the contact.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "Dana",
+                    "lastName": "Levi",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": true,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "Customer"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The contact was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/contacts/{contactId}/unsubscribe": {
+      "post": {
+        "operationId": "unsubscribeContact",
+        "summary": "Unsubscribe contact",
+        "description": "Unsubscribes a contact, so that it no longer receives campaigns and journeys.",
+        "tags": [
+          "Contacts"
+        ],
+        "parameters": [
+          {
+            "name": "contactId",
+            "in": "path",
+            "required": true,
+            "description": "Unique identifier of the contact.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "example": "0199a1c0-5555-7000-8000-000000000005"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "description": "Indicates whether the request succeeded."
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Contact",
+                      "description": ""
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "data"
+                  ]
+                },
+                "example": {
+                  "success": true,
+                  "data": {
+                    "id": "0199a1c0-5555-7000-8000-000000000005",
+                    "firstName": "Dana",
+                    "lastName": "Levi",
+                    "phoneNumber": "+972527654321",
+                    "email": "dana@example.com",
+                    "isSubscribed": false,
+                    "fields": [
+                      {
+                        "name": "crm_id",
+                        "value": "C-2291"
+                      },
+                      {
+                        "name": "renewal_date",
+                        "value": "2027-03-01"
+                      }
+                    ],
+                    "labels": [
+                      {
+                        "id": "0199a1c0-6666-7000-8000-000000000006",
+                        "name": "Customer"
+                      }
+                    ],
+                    "createdAt": "2026-11-02T07:30:11.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "invalid_request",
+                    "message": "The request is invalid.",
+                    "invalidParams": {
+                      "limit": {
+                        "key": "unknown",
+                        "message": "Unknown parameter."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The API key is missing or invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unauthorized",
+                    "message": "The API key is missing or invalid."
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "The workspace is restricted due to a billing issue.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_held",
+                    "message": "The workspace is restricted due to a billing issue."
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace is scheduled for deletion.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "workspace_closed",
+                    "message": "The workspace is scheduled for deletion."
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The contact was not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "not_found",
+                    "message": "The requested resource was not found."
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "rate_limit_exceeded",
+                    "message": "Rate limit exceeded. Retry after the number of seconds in the Retry-After header."
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unexpected error occurred.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "internal_error",
+                    "message": "An unexpected error occurred."
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "success": false,
+                  "error": {
+                    "messageKey": "unavailable",
+                    "message": "The service is temporarily unavailable. Retry after the number of seconds in the Retry-After header."
                   }
                 }
               }
@@ -734,28 +3181,304 @@
           "status"
         ]
       },
+      "ContactFilter": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "description": "Field to filter by. Write a custom field as `fields.<name>`.",
+                "maxLength": 80
+              },
+              "operator": {
+                "type": "string",
+                "description": "Comparison operator.",
+                "maxLength": 40
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "number"
+                        }
+                      ]
+                    },
+                    "maxItems": 100
+                  }
+                ],
+                "description": "Value to compare with. Omit it for operators that do not accept a value."
+              }
+            },
+            "required": [
+              "field",
+              "operator"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "and": {
+                "type": "array",
+                "description": "All conditions must match.",
+                "items": {
+                  "$ref": "#/components/schemas/ContactFilter",
+                  "description": "Filter expression. See [Filtering](/en/api/filtering)."
+                },
+                "minItems": 1,
+                "maxItems": 32
+              }
+            },
+            "required": [
+              "and"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "or": {
+                "type": "array",
+                "description": "At least one condition must match.",
+                "items": {
+                  "$ref": "#/components/schemas/ContactFilter",
+                  "description": "Filter expression. See [Filtering](/en/api/filtering)."
+                },
+                "minItems": 1,
+                "maxItems": 32
+              }
+            },
+            "required": [
+              "or"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "not": {
+                "$ref": "#/components/schemas/ContactFilter",
+                "description": "The condition must not match."
+              }
+            },
+            "required": [
+              "not"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ContactSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the contact.",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "First name, or `null` if not set."
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last name, or `null` if not set."
+          },
+          "phoneNumber": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Phone number in E.164 format, or `null` if not set."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Email address, or `null` if not set."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation time, in UTC."
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "phoneNumber",
+          "email",
+          "createdAt"
+        ]
+      },
+      "Contact": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the contact.",
+            "format": "uuid"
+          },
+          "firstName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "First name, or `null` if not set."
+          },
+          "lastName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last name, or `null` if not set."
+          },
+          "phoneNumber": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Phone number in E.164 format, or `null` if not set."
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Email address, or `null` if not set."
+          },
+          "isSubscribed": {
+            "type": "boolean",
+            "description": "Whether the contact is subscribed to campaigns and journeys."
+          },
+          "fields": {
+            "type": "array",
+            "description": "Custom fields that have a value.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "API name of the field."
+                },
+                "value": {
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "description": "Field value: a boolean for yes/no fields, a list for multi-select fields, and a string for all other types, including numbers."
+                }
+              },
+              "required": [
+                "name",
+                "value"
+              ]
+            }
+          },
+          "labels": {
+            "type": "array",
+            "description": "Labels of the contact.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Unique identifier of the label.",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "Label name."
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Creation time, in UTC."
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "phoneNumber",
+          "email",
+          "isSubscribed",
+          "fields",
+          "labels",
+          "createdAt"
+        ]
+      },
       "Error": {
         "type": "object",
         "properties": {
           "success": {
             "type": "boolean",
-            "description": "false when the call was refused."
+            "description": "Always `false` for a failed request."
           },
           "error": {
             "type": "object",
             "properties": {
               "messageKey": {
                 "type": "string",
-                "description": "The word of the error. It does not change, and code is written by it."
+                "description": "Stable error code. Use it in your code."
               },
               "message": {
                 "type": "string",
-                "description": "A sentence that explains what happened."
+                "description": "Human-readable explanation. The wording may change."
               },
               "invalidParams": {
                 "type": "object",
-                "description": "The fields that were refused, when the request is not valid.",
+                "description": "Invalid fields and the reason for each.",
                 "additionalProperties": true
+              },
+              "contactIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "description": "IDs of the existing contacts that the request conflicts with."
               }
             },
             "required": [

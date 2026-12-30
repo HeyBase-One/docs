@@ -1,0 +1,107 @@
+---
+title: "סינון"
+description: "סינון תוצאות חיפוש לפי תנאים."
+---
+
+נתיבי החיפוש מקבלים בגוף הבקשה פרמטר אופציונלי בשם `filter`. מסנן הוא תנאי אחד, או קבוצת תנאים שמחוברים ב־`and`, ב־`or` וב־`not`.
+
+לחיפוש טקסט חופשי יש להשתמש ב־[`search`](/he/api/search). ניתן לשלב בין השניים.
+
+## תנאים
+
+תנאי כולל `field`, `operator` וברוב האופרטורים גם `value`:
+
+```json
+{
+  "filter": { "field": "lastName", "operator": "starts_with", "value": "לו" }
+}
+```
+
+השוואה של `firstName`, `lastName`, `name` ו־`email` אינה מבחינה בין אותיות גדולות לקטנות. השוואה של שדות טקסט מותאמים מבחינה ביניהן.
+
+## שילוב תנאים
+
+| מפתח | מתי מתקיים |
+|---|---|
+| `and` | כל התנאים ברשימה מתקיימים. |
+| `or` | לפחות תנאי אחד ברשימה מתקיים. |
+| `not` | התנאי אינו מתקיים. |
+
+```json
+{
+  "filter": {
+    "and": [
+      { "field": "isSubscribed", "operator": "is_true" },
+      {
+        "or": [
+          { "field": "email", "operator": "ends_with", "value": "@example.com" },
+          { "field": "fields.city", "operator": "equals", "value": "חיפה" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## שדות של איש קשר
+
+| שדה | סוג |
+|---|---|
+| `firstName`, `lastName`, `email` | טקסט |
+| `name` | טקסט. השם הפרטי ושם המשפחה יחד. |
+| `phoneNumber` | טקסט |
+| `createdAt` | תאריך |
+| `isSubscribed` | בוליאני. תומך ב־`is_true` וב־`is_false` בלבד. |
+| `labels` | אפשרויות. הערך הוא רשימת מזהי תוויות. |
+| `fields.<name>` | לפי סוג השדה המותאם. `<name>` הוא שם השדה ב־API. |
+
+## אופרטורים
+
+| סוג | אופרטורים |
+|---|---|
+| טקסט | `equals`, `not_equals`, `contains`, `not_contains`, `starts_with`, `not_starts_with`, `ends_with`, `not_ends_with` |
+| מספר | `equals`, `not_equals`, `greater_than`, `greater_or_equal`, `less_than`, `less_or_equal`, `between` |
+| בוליאני | `is_true`, `is_false` |
+| תאריך, תאריך ושעה | `on`, `not_on`, `before`, `after`, `between`, `in_window` |
+| אפשרויות | `has_any_of`, `has_all_of`, `has_none_of`, `is_exactly` |
+
+כל הסוגים, למעט `createdAt` ו־`isSubscribed`, תומכים גם ב־`is_empty` וב־`is_not_empty`.
+
+## ערכים
+
+- `is_empty`, `is_not_empty`, `is_true` ו־`is_false` אינם מקבלים ערך.
+- `between` מקבל רשימה של שני ערכים. שניהם כלולים בטווח.
+- אופרטורים של אפשרויות מקבלים רשימה. בשדות בחירה הרשימה כוללת שמות של אפשרויות, וב־`labels` מזהי תוויות.
+- תאריכים נכתבים בפורמט `YYYY-MM-DD` ומתייחסים ליום שלם באזור הזמן של סביבת העבודה. שדות תאריך ושעה מקבלים גם חותמת זמן בפורמט ISO 8601 עם היסט מ־UTC.
+- `phoneNumber` עם `equals`, `not_equals`, `starts_with` או `not_starts_with` דורש פורמט בינלאומי, למשל `+972527654321`.
+- `in_window` מקבל אחד מהערכים: `today`, `yesterday`, `this_week`, `last_week`, `this_month`, `last_month`, `last_7_days`, `last_30_days`, `last_90_days`, `next_7_days`, `next_30_days`.
+
+## מגבלות
+
+| מגבלה | מקסימום |
+|---|---|
+| תנאים במסנן | 32 |
+| רמות קינון | 5 |
+| ערכים ברשימה | 100 |
+
+## שגיאות
+
+מסנן לא תקין מחזיר `400`, ו־`invalidParams` כולל את המיקום של כל בעיה:
+
+```json
+{
+  "success": false,
+  "error": {
+    "messageKey": "invalid_request",
+    "message": "The request is invalid.",
+    "invalidParams": {
+      "filter.and[1].operator": {
+        "key": "operator_not_allowed",
+        "message": "The operator is not supported for this field."
+      }
+    }
+  }
+}
+```
+
+שדה מותאם או תווית שאינם קיימים בסביבת העבודה מחזירים `404`.

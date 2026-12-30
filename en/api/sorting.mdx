@@ -1,0 +1,28 @@
+---
+title: "Sorting"
+description: "Control the order of search results."
+---
+
+Search endpoints accept an optional `sort` in the request body. It is a list of up to three sort keys. Each key orders the results that are equal in the keys before it.
+
+```json
+{
+  "sort": [
+    { "field": "lastName", "direction": "asc" },
+    { "field": "createdAt", "direction": "desc" }
+  ]
+}
+```
+
+| Field | Description |
+|---|---|
+| `field` | Field to sort by. |
+| `direction` | `asc` for ascending, `desc` for descending. |
+
+Without `sort`, results are returned newest first.
+
+## Contact fields
+
+Contacts can be sorted by `firstName`, `lastName`, `name`, `email`, `createdAt` and `fields.<name>`, where `<name>` is the API name of a custom field. Multi-select fields cannot be used for sorting.
+
+Contacts with no value in the first sort key are returned last, in both directions.
