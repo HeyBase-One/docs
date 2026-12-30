@@ -50,7 +50,7 @@ Comparisons of `firstName`, `lastName`, `name` and `email` are case-insensitive.
 | `firstName`, `lastName`, `email` | Text |
 | `name` | Text. The first and last name together. |
 | `phoneNumber` | Text |
-| `createdAt` | Date |
+| `createdAt`, `updatedAt` | Date and time |
 | `isSubscribed` | Boolean. Supports `is_true` and `is_false` only. |
 | `labels` | Options. The value is a list of label IDs. |
 | `fields.<name>` | The type of the custom field. `<name>` is the API name of the field. |
@@ -65,16 +65,30 @@ Comparisons of `firstName`, `lastName`, `name` and `email` are case-insensitive.
 | Date, date and time | `on`, `not_on`, `before`, `after`, `between`, `in_window` |
 | Options | `has_any_of`, `has_all_of`, `has_none_of`, `is_exactly` |
 
-All types except `createdAt` and `isSubscribed` also support `is_empty` and `is_not_empty`.
+All fields except `createdAt`, `updatedAt` and `isSubscribed` also support `is_empty` and `is_not_empty`.
 
 ## Values
 
 - `is_empty`, `is_not_empty`, `is_true` and `is_false` do not accept a value.
 - `between` accepts a list of two values. Both are included.
 - Option operators accept a list. Select fields use option names, and `labels` uses label IDs.
-- Dates use the format `YYYY-MM-DD` and refer to the whole day in the workspace time zone. Date and time fields also accept an ISO 8601 timestamp with a time zone offset.
+- Dates use the format `YYYY-MM-DD` and refer to the whole day in the workspace time zone. Date and time fields also accept an ISO 8601 timestamp with a time zone offset. `createdAt` and `updatedAt` accept a timestamp with `before`, `after` and `between` only.
 - `phoneNumber` with `equals`, `not_equals`, `starts_with` or `not_starts_with` requires international format, such as `+972527654321`.
 - `in_window` accepts one of: `today`, `yesterday`, `this_week`, `last_week`, `this_month`, `last_month`, `last_7_days`, `last_30_days`, `last_90_days`, `next_7_days`, `next_30_days`.
+
+## Retrieving changes
+
+To retrieve the contacts that changed since a given time, filter and sort by `updatedAt`:
+
+```json
+{
+  "filter": { "field": "updatedAt", "operator": "after", "value": "2026-12-30T08:00:00Z" },
+  "sort": [{ "field": "updatedAt", "direction": "asc" }],
+  "pagination": { "limit": 100 }
+}
+```
+
+For the next search, use the time at which this search started, minus five minutes. This includes changes that were being saved during the search. The same contact may be returned again.
 
 ## Limits
 

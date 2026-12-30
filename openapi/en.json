@@ -739,7 +739,7 @@
                       "type": "array",
                       "description": "List of contacts.",
                       "items": {
-                        "$ref": "#/components/schemas/ContactSummary"
+                        "$ref": "#/components/schemas/Contact"
                       }
                     },
                     "pagination": {
@@ -779,7 +779,52 @@
                       "lastName": "Levi",
                       "phoneNumber": "+972527654321",
                       "email": "dana@example.com",
-                      "createdAt": "2026-11-02T07:30:11.000Z"
+                      "isSubscribed": true,
+                      "channels": [
+                        {
+                          "type": "whatsapp",
+                          "value": "+972527654321"
+                        },
+                        {
+                          "type": "instagram",
+                          "value": "@dana.example"
+                        }
+                      ],
+                      "fields": [
+                        {
+                          "name": "crm_id",
+                          "displayName": "CRM ID",
+                          "type": "text",
+                          "value": "C-2291"
+                        },
+                        {
+                          "name": "renewal_date",
+                          "displayName": "Renewal date",
+                          "type": "date",
+                          "value": "2027-03-01"
+                        },
+                        {
+                          "name": "plan",
+                          "displayName": "Plan",
+                          "type": "single_select",
+                          "value": null
+                        }
+                      ],
+                      "labels": [
+                        {
+                          "id": "0199a1c0-6666-7000-8000-000000000006",
+                          "name": "Customer"
+                        }
+                      ],
+                      "source": {
+                        "type": "ad",
+                        "id": "120210000000000001",
+                        "url": "https://fb.me/example",
+                        "headline": "Free trial class",
+                        "receivedAt": "2026-11-02T07:30:11.000Z"
+                      },
+                      "createdAt": "2026-11-02T07:30:11.000Z",
+                      "updatedAt": "2026-12-14T09:12:40.000Z"
                     }
                   ],
                   "pagination": {
@@ -1027,14 +1072,34 @@
                     "phoneNumber": "+972527654321",
                     "email": "dana@example.com",
                     "isSubscribed": true,
+                    "channels": [
+                      {
+                        "type": "whatsapp",
+                        "value": "+972527654321"
+                      },
+                      {
+                        "type": "instagram",
+                        "value": "@dana.example"
+                      }
+                    ],
                     "fields": [
                       {
                         "name": "crm_id",
+                        "displayName": "CRM ID",
+                        "type": "text",
                         "value": "C-2291"
                       },
                       {
                         "name": "renewal_date",
+                        "displayName": "Renewal date",
+                        "type": "date",
                         "value": "2027-03-01"
+                      },
+                      {
+                        "name": "plan",
+                        "displayName": "Plan",
+                        "type": "single_select",
+                        "value": null
                       }
                     ],
                     "labels": [
@@ -1043,7 +1108,15 @@
                         "name": "Customer"
                       }
                     ],
-                    "createdAt": "2026-11-02T07:30:11.000Z"
+                    "source": {
+                      "type": "ad",
+                      "id": "120210000000000001",
+                      "url": "https://fb.me/example",
+                      "headline": "Free trial class",
+                      "receivedAt": "2026-11-02T07:30:11.000Z"
+                    },
+                    "createdAt": "2026-11-02T07:30:11.000Z",
+                    "updatedAt": "2026-12-14T09:12:40.000Z"
                   }
                 }
               }
@@ -1351,14 +1424,34 @@
                     "phoneNumber": "+972527654321",
                     "email": "dana@example.com",
                     "isSubscribed": true,
+                    "channels": [
+                      {
+                        "type": "whatsapp",
+                        "value": "+972527654321"
+                      },
+                      {
+                        "type": "instagram",
+                        "value": "@dana.example"
+                      }
+                    ],
                     "fields": [
                       {
                         "name": "crm_id",
+                        "displayName": "CRM ID",
+                        "type": "text",
                         "value": "C-2291"
                       },
                       {
                         "name": "renewal_date",
+                        "displayName": "Renewal date",
+                        "type": "date",
                         "value": "2027-03-01"
+                      },
+                      {
+                        "name": "plan",
+                        "displayName": "Plan",
+                        "type": "single_select",
+                        "value": null
                       }
                     ],
                     "labels": [
@@ -1367,7 +1460,15 @@
                         "name": "Customer"
                       }
                     ],
-                    "createdAt": "2026-11-02T07:30:11.000Z"
+                    "source": {
+                      "type": "ad",
+                      "id": "120210000000000001",
+                      "url": "https://fb.me/example",
+                      "headline": "Free trial class",
+                      "receivedAt": "2026-11-02T07:30:11.000Z"
+                    },
+                    "createdAt": "2026-11-02T07:30:11.000Z",
+                    "updatedAt": "2026-12-14T09:12:40.000Z"
                   }
                 }
               }
@@ -1953,14 +2054,34 @@
                     "phoneNumber": "+972527654321",
                     "email": "dana@example.com",
                     "isSubscribed": true,
+                    "channels": [
+                      {
+                        "type": "whatsapp",
+                        "value": "+972527654321"
+                      },
+                      {
+                        "type": "instagram",
+                        "value": "@dana.example"
+                      }
+                    ],
                     "fields": [
                       {
                         "name": "crm_id",
+                        "displayName": "CRM ID",
+                        "type": "text",
                         "value": "C-2291"
                       },
                       {
                         "name": "renewal_date",
+                        "displayName": "Renewal date",
+                        "type": "date",
                         "value": "2027-03-01"
+                      },
+                      {
+                        "name": "plan",
+                        "displayName": "Plan",
+                        "type": "single_select",
+                        "value": null
                       }
                     ],
                     "labels": [
@@ -1969,7 +2090,15 @@
                         "name": "Customer"
                       }
                     ],
-                    "createdAt": "2026-11-02T07:30:11.000Z"
+                    "source": {
+                      "type": "ad",
+                      "id": "120210000000000001",
+                      "url": "https://fb.me/example",
+                      "headline": "Free trial class",
+                      "receivedAt": "2026-11-02T07:30:11.000Z"
+                    },
+                    "createdAt": "2026-11-02T07:30:11.000Z",
+                    "updatedAt": "2026-12-14T09:12:40.000Z"
                   }
                 }
               }
@@ -2384,14 +2513,34 @@
                     "phoneNumber": "+972527654321",
                     "email": "dana@example.com",
                     "isSubscribed": true,
+                    "channels": [
+                      {
+                        "type": "whatsapp",
+                        "value": "+972527654321"
+                      },
+                      {
+                        "type": "instagram",
+                        "value": "@dana.example"
+                      }
+                    ],
                     "fields": [
                       {
                         "name": "crm_id",
+                        "displayName": "CRM ID",
+                        "type": "text",
                         "value": "C-2291"
                       },
                       {
                         "name": "renewal_date",
+                        "displayName": "Renewal date",
+                        "type": "date",
                         "value": "2027-03-01"
+                      },
+                      {
+                        "name": "plan",
+                        "displayName": "Plan",
+                        "type": "single_select",
+                        "value": null
                       }
                     ],
                     "labels": [
@@ -2400,7 +2549,15 @@
                         "name": "Customer"
                       }
                     ],
-                    "createdAt": "2026-11-02T07:30:11.000Z"
+                    "source": {
+                      "type": "ad",
+                      "id": "120210000000000001",
+                      "url": "https://fb.me/example",
+                      "headline": "Free trial class",
+                      "receivedAt": "2026-11-02T07:30:11.000Z"
+                    },
+                    "createdAt": "2026-11-02T07:30:11.000Z",
+                    "updatedAt": "2026-12-14T09:12:40.000Z"
                   }
                 }
               }
@@ -2673,14 +2830,34 @@
                     "phoneNumber": "+972527654321",
                     "email": "dana@example.com",
                     "isSubscribed": true,
+                    "channels": [
+                      {
+                        "type": "whatsapp",
+                        "value": "+972527654321"
+                      },
+                      {
+                        "type": "instagram",
+                        "value": "@dana.example"
+                      }
+                    ],
                     "fields": [
                       {
                         "name": "crm_id",
+                        "displayName": "CRM ID",
+                        "type": "text",
                         "value": "C-2291"
                       },
                       {
                         "name": "renewal_date",
+                        "displayName": "Renewal date",
+                        "type": "date",
                         "value": "2027-03-01"
+                      },
+                      {
+                        "name": "plan",
+                        "displayName": "Plan",
+                        "type": "single_select",
+                        "value": null
                       }
                     ],
                     "labels": [
@@ -2689,7 +2866,15 @@
                         "name": "Customer"
                       }
                     ],
-                    "createdAt": "2026-11-02T07:30:11.000Z"
+                    "source": {
+                      "type": "ad",
+                      "id": "120210000000000001",
+                      "url": "https://fb.me/example",
+                      "headline": "Free trial class",
+                      "receivedAt": "2026-11-02T07:30:11.000Z"
+                    },
+                    "createdAt": "2026-11-02T07:30:11.000Z",
+                    "updatedAt": "2026-12-14T09:12:40.000Z"
                   }
                 }
               }
@@ -2892,14 +3077,34 @@
                     "phoneNumber": "+972527654321",
                     "email": "dana@example.com",
                     "isSubscribed": false,
+                    "channels": [
+                      {
+                        "type": "whatsapp",
+                        "value": "+972527654321"
+                      },
+                      {
+                        "type": "instagram",
+                        "value": "@dana.example"
+                      }
+                    ],
                     "fields": [
                       {
                         "name": "crm_id",
+                        "displayName": "CRM ID",
+                        "type": "text",
                         "value": "C-2291"
                       },
                       {
                         "name": "renewal_date",
+                        "displayName": "Renewal date",
+                        "type": "date",
                         "value": "2027-03-01"
+                      },
+                      {
+                        "name": "plan",
+                        "displayName": "Plan",
+                        "type": "single_select",
+                        "value": null
                       }
                     ],
                     "labels": [
@@ -2908,7 +3113,15 @@
                         "name": "Customer"
                       }
                     ],
-                    "createdAt": "2026-11-02T07:30:11.000Z"
+                    "source": {
+                      "type": "ad",
+                      "id": "120210000000000001",
+                      "url": "https://fb.me/example",
+                      "headline": "Free trial class",
+                      "receivedAt": "2026-11-02T07:30:11.000Z"
+                    },
+                    "createdAt": "2026-11-02T07:30:11.000Z",
+                    "updatedAt": "2026-12-14T09:12:40.000Z"
                   }
                 }
               }
@@ -3284,57 +3497,6 @@
           }
         ]
       },
-      "ContactSummary": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Unique identifier of the contact.",
-            "format": "uuid"
-          },
-          "firstName": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "First name, or `null` if not set."
-          },
-          "lastName": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Last name, or `null` if not set."
-          },
-          "phoneNumber": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Phone number in E.164 format, or `null` if not set."
-          },
-          "email": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "Email address, or `null` if not set."
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Creation time, in UTC."
-          }
-        },
-        "required": [
-          "id",
-          "firstName",
-          "lastName",
-          "phoneNumber",
-          "email",
-          "createdAt"
-        ]
-      },
       "Contact": {
         "type": "object",
         "properties": {
@@ -3375,15 +3537,65 @@
             "type": "boolean",
             "description": "Whether the contact is subscribed to campaigns and journeys."
           },
+          "channels": {
+            "type": "array",
+            "description": "Channels in which the contact is identified.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "Channel type.",
+                  "enum": [
+                    "whatsapp",
+                    "instagram",
+                    "messenger",
+                    "live_chat"
+                  ]
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Identifier of the contact in the channel, such as a phone number or a username, or `null` if not available."
+                }
+              },
+              "required": [
+                "type",
+                "value"
+              ]
+            }
+          },
           "fields": {
             "type": "array",
-            "description": "Custom fields that have a value.",
+            "description": "All custom fields of the workspace, including empty ones.",
             "items": {
               "type": "object",
               "properties": {
                 "name": {
                   "type": "string",
                   "description": "API name of the field."
+                },
+                "displayName": {
+                  "type": "string",
+                  "description": "Display name of the field."
+                },
+                "type": {
+                  "type": "string",
+                  "description": "Field type.",
+                  "enum": [
+                    "text",
+                    "long_text",
+                    "url",
+                    "email",
+                    "number",
+                    "boolean",
+                    "single_select",
+                    "multi_select",
+                    "date",
+                    "datetime"
+                  ]
                 },
                 "value": {
                   "oneOf": [
@@ -3398,13 +3610,18 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    {
+                      "type": "null"
                     }
                   ],
-                  "description": "Field value: a boolean for yes/no fields, a list for multi-select fields, and a string for all other types, including numbers."
+                  "description": "Field value: a boolean for yes/no fields, a list for multi-select fields, and a string for all other types, including numbers. `null` if the field is empty."
                 }
               },
               "required": [
                 "name",
+                "displayName",
+                "type",
                 "value"
               ]
             }
@@ -3431,10 +3648,64 @@
               ]
             }
           },
+          "source": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Latest ad, post or link that the contact came from, or `null` if there is none.",
+            "properties": {
+              "type": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Source type, as received from the channel."
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "ID of the ad or post."
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "URL of the ad or post."
+              },
+              "headline": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Headline of the ad."
+              },
+              "receivedAt": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Time when the message from the source was received, in UTC."
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "url",
+              "headline",
+              "receivedAt"
+            ]
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time",
             "description": "Creation time, in UTC."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Time of the last change to the contact's details, fields, labels, channels, source, subscription or notes, in UTC. Messages do not change it."
           }
         },
         "required": [
@@ -3444,9 +3715,12 @@
           "phoneNumber",
           "email",
           "isSubscribed",
+          "channels",
           "fields",
           "labels",
-          "createdAt"
+          "source",
+          "createdAt",
+          "updatedAt"
         ]
       },
       "Error": {

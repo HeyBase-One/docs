@@ -28,7 +28,7 @@ Search endpoints return results in pages and use a cursor to move between them.
 }
 ```
 
-`nextCursor` is `null` on the last page. The total number of results is not returned.
+`nextCursor` is `null` on the last page. A page may contain fewer results than `limit`, even if it is not the last page. The total number of results is not returned.
 
 ## Retrieving all results
 

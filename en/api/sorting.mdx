@@ -23,6 +23,8 @@ Without `sort`, results are returned newest first.
 
 ## Contact fields
 
-Contacts can be sorted by `firstName`, `lastName`, `name`, `email`, `createdAt` and `fields.<name>`, where `<name>` is the API name of a custom field. Multi-select fields cannot be used for sorting.
+Contacts can be sorted by `firstName`, `lastName`, `name`, `email`, `createdAt`, `updatedAt` and `fields.<name>`, where `<name>` is the API name of a custom field. Multi-select fields cannot be used for sorting.
 
 Contacts with no value in the first sort key are returned last, in both directions.
+
+When sorting by `updatedAt` in ascending order, a contact that changes between pages may be returned twice, but is never skipped.

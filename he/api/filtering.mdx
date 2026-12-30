@@ -50,7 +50,7 @@ description: "סינון תוצאות חיפוש לפי תנאים."
 | `firstName`, `lastName`, `email` | טקסט |
 | `name` | טקסט. השם הפרטי ושם המשפחה יחד. |
 | `phoneNumber` | טקסט |
-| `createdAt` | תאריך |
+| `createdAt`, `updatedAt` | תאריך ושעה |
 | `isSubscribed` | בוליאני. תומך ב־`is_true` וב־`is_false` בלבד. |
 | `labels` | אפשרויות. הערך הוא רשימת מזהי תוויות. |
 | `fields.<name>` | לפי סוג השדה המותאם. `<name>` הוא שם השדה ב־API. |
@@ -65,16 +65,30 @@ description: "סינון תוצאות חיפוש לפי תנאים."
 | תאריך, תאריך ושעה | `on`, `not_on`, `before`, `after`, `between`, `in_window` |
 | אפשרויות | `has_any_of`, `has_all_of`, `has_none_of`, `is_exactly` |
 
-כל הסוגים, למעט `createdAt` ו־`isSubscribed`, תומכים גם ב־`is_empty` וב־`is_not_empty`.
+כל השדות, למעט `createdAt`, `updatedAt` ו־`isSubscribed`, תומכים גם ב־`is_empty` וב־`is_not_empty`.
 
 ## ערכים
 
 - `is_empty`, `is_not_empty`, `is_true` ו־`is_false` אינם מקבלים ערך.
 - `between` מקבל רשימה של שני ערכים. שניהם כלולים בטווח.
 - אופרטורים של אפשרויות מקבלים רשימה. בשדות בחירה הרשימה כוללת שמות של אפשרויות, וב־`labels` מזהי תוויות.
-- תאריכים נכתבים בפורמט `YYYY-MM-DD` ומתייחסים ליום שלם באזור הזמן של סביבת העבודה. שדות תאריך ושעה מקבלים גם חותמת זמן בפורמט ISO 8601 עם היסט מ־UTC.
+- תאריכים נכתבים בפורמט `YYYY-MM-DD` ומתייחסים ליום שלם באזור הזמן של סביבת העבודה. שדות תאריך ושעה מקבלים גם חותמת זמן בפורמט ISO 8601 עם היסט מ־UTC. השדות `createdAt` ו־`updatedAt` מקבלים חותמת זמן רק עם `before`, `after` ו־`between`.
 - `phoneNumber` עם `equals`, `not_equals`, `starts_with` או `not_starts_with` דורש פורמט בינלאומי, למשל `+972527654321`.
 - `in_window` מקבל אחד מהערכים: `today`, `yesterday`, `this_week`, `last_week`, `this_month`, `last_month`, `last_7_days`, `last_30_days`, `last_90_days`, `next_7_days`, `next_30_days`.
+
+## שליפת שינויים
+
+כדי לשלוף את אנשי הקשר שהשתנו מאז מועד מסוים, יש לסנן ולמיין לפי `updatedAt`:
+
+```json
+{
+  "filter": { "field": "updatedAt", "operator": "after", "value": "2026-12-30T08:00:00Z" },
+  "sort": [{ "field": "updatedAt", "direction": "asc" }],
+  "pagination": { "limit": 100 }
+}
+```
+
+בחיפוש הבא יש להשתמש במועד שבו התחיל החיפוש הנוכחי, פחות חמש דקות. כך נכללים גם שינויים שנשמרו במהלך החיפוש. ייתכן שאותו איש קשר יוחזר שוב.
 
 ## מגבלות
 
